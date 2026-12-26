@@ -1,0 +1,26 @@
+{
+  "name": "titralm-check",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Richyyyyyyyyy/TitraLM.git"
+  },
+  "private": true,
+  "type": "module",
+  "description": "An offline-first Codex response checker for static hosting",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "pages": "npm run check && node publish-files.mjs",
+    "check": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "esbuild": "0.25.12",
+    "lucide": "1.8.0"
+  }
+}

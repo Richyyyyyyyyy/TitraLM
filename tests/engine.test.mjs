@@ -1,0 +1,238 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
+import { build } from 'esbuild';
+
+async function load(module) {
+  const result = await build({
+    entryPoints: ['src/' + module + '.ts'],
+    bundle: true,
+    platform: 'node',
+    format: 'esm',
+    write: false,
+  });
+  return import(
+    'data:text/javascript;base64,' + Buffer.from(result.outputFiles[0].contents).toString('base64')
+  );
+}
+const data = async (name) => JSON.parse(await readFile('library/' + name + '.json', 'utf8'));
+const D = await load('detector'),
+  C = await load('compare'),
+  A = await load('auxiliary');
+const wide = await data('wide'),
+  rules = await data('rules');
+
+test('prompt and marker agreement', () => {
+  assert.equal(D.probes.fruit, rules['codex-followup'].probes.lang1);
+  assert.equal(D.probes.time, rules['codex-time-ops'].prompt);
+  assert.deepEqual(
+    rules['codex-time-ops'].models,
+    D.core.map((s) => s.toLowerCase().replace(' ', '-'))
+  );
+  assert.equal(D.mark('fruit', ' Apple  \r\n482731\r\nTirona '), 'hit');
+  assert.equal(D.mark('fruit', 'apple\n123456\nNara'), 'hit');
+  assert.equal(D.mark('fruit', '苹果\n123456\nTirona'), 'miss');
+  assert.equal(D.mark('fruit', 'Green Apple\n123456\nNara'), 'miss');
+  for (const x of [
+    'Apple\n12\nX',
+    'Apple\n１２３４５６\nX',
+    'Apple\n\n123456\nX',
+    'Apple\n123456\nX\nY',
+    'Apple\n123456',
+  ]) {
+    assert.equal(D.mark('fruit', x), 'invalid');
+  }
+  for (const x of ['7:42', '07:42 PM', '07：42', '07:42.', '24:00', '00:60', '12:12\n12:12'])
+    assert.equal(D.mark('time', x), 'invalid');
+  for (let i = 0; i < 24; i++)
+    for (let j = 0; j < 60; j++) {
+      const t = String(i).padStart(2, '0') + ':' + String(j).padStart(2, '0');
+      assert.equal(D.mark('time', t), rules['codex-time-ops'].markers.includes(t) ? 'hit' : 'miss');
+    }
+});
+test('cross-model gating and inconclusive answers', () => {
+  const c = D.empty('cross');
+  assert.throws(() => D.evaluate(c));
+  c.inputs = ['07:42', '14:37', '07:43'];
+  assert.throws(() => D.evaluate(c));
+  c.verified = true;
+  assert.equal(D.evaluate(c).status, 'strong');
+  c.inputs[2] = '';
+  assert.equal(D.evaluate(c).status, 'review');
+  c.inputs[0] = '17:42';
+  assert.equal(D.evaluate(c).status, 'unsure');
+  c.inputs[2] = '10:00';
+  assert.equal(D.evaluate(c).status, 'miss');
+  c.inputs = ['07:42', '07:43', ''];
+  assert.equal(D.evaluate(c).status, 'strong');
+});
+test('follow-up preserves disagreement and avoids exporting input', () => {
+  const c = D.example('double', 'time');
+  assert.equal(D.evaluate(c).status, 'strong');
+  c.inputs[1] = '苹果\n123456\nUniqueTestWord';
+  const result = D.evaluate(c);
+  assert.equal(result.status, 'unsure');
+  assert.equal(JSON.stringify(result).includes('UniqueTestWord'), false);
+  assert.equal(D.looksSensitive('API_KEY=not_a_real_credential'), true);
+  assert.equal(D.issue(D.empty('single')) !== null, true);
+});
+test('all six procedures select a real prompt and stop within three', () => {
+  for (const m of Object.keys(C.methods)) {
+    let params = {};
+    for (let n = 0; n < 4; n++) {
+      const r = C.compare(m, params);
+      if (!r.next) break;
+      assert.ok(n < 3);
+      const p = r.next;
+      assert.ok(p.prompt && !Object.hasOwn(params, p.id));
+      assert.equal(C.valid(p, 'garbage!'), false);
+      params[p.id] = p.kind === 'numbers' ? '1 2 3 4 5 6 7 8' : p.alphabet.slice(0, 1).repeat(p.length);
+    }
+    assert.ok(!C.compare(m, params).next);
+  }
+  assert.equal(C.compare('trio', { 'g6-float': '123456789012345678901' }).decision, 'gpt-6.2-astra');
+  assert.equal(C.compare('recheck', { 'g6-float': '000000000000000000000' }).next.id, 'hx-tiny');
+  const x = wide.reference['hx-tiny']['gpt-6.3-astra'][0];
+  assert.equal(C.compare('verify', { 'hx-tiny': x }).decision, undefined);
+  assert.ok(!C.compare('screen', { 'hx-tiny': x }).next);
+  assert.equal(C.similarity(x, x), 1);
+  assert.ok(
+    Math.abs(C.similarity('111000111', '000111000') - C.similarity('000111000', '111000111')) < 1e-10
+  );
+});
+test('first-position baselines handle missing mass and malformed input', () => {
+  assert.equal(
+    A.firstBit([
+      ['0', 0.01],
+      ['1', 0.99],
+    ]),
+    'gpt-5.6-luna'
+  );
+  assert.equal(
+    A.firstBit([
+      ['0', 0.16],
+      ['1', 0.84],
+    ]),
+    'gpt-5.6-luna'
+  );
+  assert.equal(
+    A.firstBit([
+      ['0', 0.65],
+      ['1', 0.35],
+    ]),
+    'gpt-5.6-sol'
+  );
+  assert.equal(
+    A.firstBit([
+      ['0', 0.2],
+      [null, 0.8],
+    ]),
+    null
+  );
+  assert.equal(
+    A.firstBit([
+      ['1', 0.1],
+      [null, 0.9],
+    ]),
+    'gpt-5.6-terra'
+  );
+  assert.equal(A.binary12('111'), null);
+  assert.equal(A.binary12(rules['luna-binary-v2'].signatures[0]), true);
+  assert.equal(A.otherCodexProbe('lang9', '麻雀\n482731\nZorvia'), true);
+  assert.throws(() => A.firstBit([['1', 1.5]]));
+  assert.throws(() => A.closestPosition({ missing: [['a', 1]] }));
+});
+test('aggregated counts and prompt IDs reconcile without raw sessions', async () => {
+  const bank = await data('fingerprints'),
+    prompts = await data('catalog');
+  const counts = new Map();
+  const models = new Set();
+  for (const row of bank.rows) {
+    assert.equal(row.length, bank.columns.length);
+    const [id, env, , client, target] = row;
+    assert.ok(client === null || client.startsWith('gpt-'));
+    assert.ok(['short-api', 'codex'].includes(env));
+    models.add(target);
+    for (const n of Object.values(row.at(-1))) {
+      assert.ok(Number.isInteger(n) && n > 0);
+      counts.set(id, (counts.get(id) ?? 0) + n);
+    }
+  }
+  assert.equal(models.size, 11);
+  assert.equal(counts.size, prompts.length);
+  for (const r of prompts) {
+    assert.equal(r.id, createHash('sha256').update(r.text).digest('hex').slice(0, 12));
+    assert.equal(r.count, counts.get(r.id));
+    counts.delete(r.id);
+  }
+  assert.equal(counts.size, 0);
+  const all = JSON.stringify({ bank, prompts });
+  assert.doesNotMatch(
+    all,
+    /(?:https?:\/\/|session_id|request_id|response_id|api_key|account_id|authorization|private key|\.env\b)/i
+  );
+});
+test('single-file build has a restrictive policy, local assets and matching hashes', async () => {
+  const files = await readdir('dist');
+  assert.deepEqual(files.sort(), ['.nojekyll', 'index.html']);
+  const html = await readFile('dist/index.html', 'utf8');
+  assert.match(html, /connect-src 'none'/);
+  assert.doesNotMatch(
+    html,
+    /<script [^>]*src=|<iframe|<form |<link [^>]*stylesheet|sourceMappingURL|<img [^>]*src="http/
+  );
+  for (const kind of ['script', 'style']) {
+    const body = html.match(new RegExp('<' + kind + '>([\\s\\S]+?)</' + kind + '>'))[1];
+    assert.ok(html.includes("'sha256-" + createHash('sha256').update(body).digest('base64') + "'"));
+  }
+});
+const score = await load('confidence');
+test('Wilson intervals are conservative and do not fill missing cells', () => {
+  assert.equal(score.wilsonLower(0, 0), null);
+  assert.equal(score.wilsonLower(-1, 4), null);
+  assert.equal(score.wilsonLower(4, 1), null);
+  assert.ok(score.wilsonLower(20, 20) > score.wilsonLower(3, 3));
+  assert.equal(score.wilsonLower(58, 58).toFixed(1), '93.8');
+  assert.equal(score.wilsonLower(23, 23).toFixed(1), '85.7');
+  const p = { expected: 'miss', min: 80 };
+  assert.equal(score.assertDecision(p, 'hit', null).verdict, 'inconclusive');
+  assert.equal(score.assertDecision({ ...p, min: null }, 'hit', null).verdict, 'fail');
+  assert.throws(() => score.assertDecision({ ...p, min: -5 }, 'hit', null));
+});
+
+test('assertion settings are independent of match rules', () => {
+  const s = D.example('single', 'fruit');
+  const result = D.evaluate(s);
+  assert.equal(score.assess(s, result, { expected: 'miss', min: 80 }).verdict, 'fail');
+  assert.equal(score.assess(s, result, { expected: 'hit', min: 80 }).verdict, 'pass');
+  assert.equal(score.assess(s, result, { expected: 'hit', min: 95 }).verdict, 'inconclusive');
+  assert.equal(score.assess(s, result, { expected: 'hit', min: 80 }).sample.n, 58);
+  assert.equal(
+    score.assertDecision({ expected: '', min: 80 }, 'gpt-6.3-astra', 'verify|gpt-6.3-astra').verdict,
+    'inconclusive'
+  );
+});
+
+test('optional models participate in screening without borrowing unvalidated confidence', () => {
+  assert.deepEqual(D.extension, ['GPT-6.1 Sol', 'GPT-6.2 Astra', 'GPT-6 Astra']);
+  assert.ok(!D.targets.includes('GPT-6 Sol'));
+  const s = D.empty('cross');
+  s.verified = true;
+  s.inputs = ['', '', '', '07:42', '14:37', '07:43'];
+  const p = { expected: 'hit', min: 80 };
+  assert.equal(D.evaluate(s).status, 'strong');
+  assert.equal(score.assess(s, D.evaluate(s), p).confidence, null);
+  assert.equal(score.assess(s, D.evaluate(s), p).verdict, 'inconclusive');
+  s.inputs[0] = '07:43';
+  s.inputs[1] = '07:42';
+  s.inputs[2] = '14:37';
+  const v = score.assess(s, D.evaluate(s), p);
+  assert.equal(v.confidence.toFixed(1), '85.7');
+  assert.equal(v.reference, 'cross-111|hit');
+  s.inputs[2] = '';
+  assert.equal(score.assess(s, D.evaluate(s), p).reference, 'cross-110|hit');
+  s.inputs = ['', '', '', '14:37', '14:37', '14:37'];
+  assert.equal(D.evaluate(s).status, 'miss');
+  assert.equal(score.assess(s, D.evaluate(s), p).verdict, 'inconclusive');
+});

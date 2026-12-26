@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="__POLICY__">
+  <meta name="description" content="在浏览器本地分析 Codex 的短回答，检查是否出现 Luna 模型的行为特征。支持单题、双题和跨型号检测。">
+  <title>TitraLM · 模型指纹检测</title>
+  <link rel="icon" href="__ICON__">
+  <style>__STYLE__</style>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到检测内容</a>
+  <header class="site-head">
+    <div class="wrap top">
+      <a class="brand" href="#check" aria-label="TitraLM 检测台">__BRAND__<span>Titra<span>LM</span></span></a>
+      <nav id="navigation" aria-label="主导航"></nav>
+      <div class="tools">
+        <button type="button" class="privacy" data-action="privacy" title="查看隐私说明"></button>
+        <span class="separator"></span>
+        <button type="button" class="icon-btn" id="theme" data-action="theme"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript>请开启 JavaScript 以在浏览器本地判分。页面无需模型密钥。</noscript>
+  </main>
+  <footer class="wrap footer">
+    <div id="foot-mark"></div>
+    <button type="button" data-action="quick-help" id="help-button"></button>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <template id="flask-art">__FLASK__</template>
+  <script>__SCRIPT__</script>
+</body>
+</html>

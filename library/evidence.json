@@ -1,0 +1,102 @@
+{
+  "cross-011|hit": {
+    "n": 20,
+    "correct": 20
+  },
+  "cross-101|hit": {
+    "n": 18,
+    "correct": 18
+  },
+  "cross-110|hit": {
+    "n": 19,
+    "correct": 19
+  },
+  "cross-111|hit": {
+    "n": 23,
+    "correct": 23
+  },
+  "cross-111|miss": {
+    "n": 25,
+    "correct": 24
+  },
+  "double|hit": {
+    "n": 18,
+    "correct": 18
+  },
+  "double|miss": {
+    "n": 8,
+    "correct": 7
+  },
+  "fruit|hit": {
+    "n": 58,
+    "correct": 58
+  },
+  "fruit|miss": {
+    "n": 59,
+    "correct": 57
+  },
+  "legacy|gpt-5.6-luna": {
+    "n": 14,
+    "correct": 14
+  },
+  "legacy|gpt-5.6-sol": {
+    "n": 17,
+    "correct": 14
+  },
+  "legacy|gpt-5.6-terra": {
+    "n": 13,
+    "correct": 13
+  },
+  "recheck|gpt-6.2-astra": {
+    "n": 10,
+    "correct": 8
+  },
+  "recheck|gpt-6.2-sol": {
+    "n": 10,
+    "correct": 10
+  },
+  "recheck|gpt-6.3-astra": {
+    "n": 9,
+    "correct": 8
+  },
+  "time|hit": {
+    "n": 98,
+    "correct": 82
+  },
+  "time|miss": {
+    "n": 92,
+    "correct": 79
+  },
+  "trio|gpt-6.2-astra": {
+    "n": 26,
+    "correct": 20
+  },
+  "trio|gpt-6.2-sol": {
+    "n": 24,
+    "correct": 20
+  },
+  "trio|gpt-6.3-astra": {
+    "n": 10,
+    "correct": 10
+  },
+  "verify|gpt-6.3-astra": {
+    "n": 10,
+    "correct": 10
+  },
+  "verify|other": {
+    "n": 63,
+    "correct": 63
+  },
+  "wide|gpt-6-luna": {
+    "n": 1,
+    "correct": 1
+  },
+  "wide|gpt-6.2-sol": {
+    "n": 4,
+    "correct": 3
+  },
+  "wide|gpt-6.3-astra": {
+    "n": 4,
+    "correct": 4
+  }
+}

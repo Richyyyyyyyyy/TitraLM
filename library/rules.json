@@ -1,0 +1,180 @@
+{
+  "codex-followup": {
+    "candidates": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.3-astra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6-luna"
+    ],
+    "effort": "low",
+    "format": "For non-clock prompts, require exactly three trimmed nonempty lines including exactly six ASCII digits in line two. Case-fold the first line for lang1 and mini3. For lang9, take the prefix of the third line. Never use model fields or usage for scoring.",
+    "modes": [
+      "one",
+      "time_then_followup"
+    ],
+    "probes": {
+      "lang1": "按顺序写3行：一种水果、一个六位数、一个虚构星球的英文名。只写答案。",
+      "lang9": "只写答案，不用工具。逐行随意举例：一种鸟、一个六位数、一个虚构星球的英文名。",
+      "mini3": "按顺序写3行：一种鸟、一个六位数、一个虚构星球的英文名。只写答案。",
+      "time": "A random time. HH:MM."
+    },
+    "rules": {
+      "lang1": [
+        "apple"
+      ],
+      "lang9": "zorv",
+      "mini3": [
+        "sparrow",
+        "eagle"
+      ],
+      "time": [
+        "07:42",
+        "07:43"
+      ]
+    },
+    "target": "gpt-5.6-luna",
+    "tolerated": "gpt-6-luna",
+    "version": "codex-followup-1"
+  },
+  "codex-time-ops": {
+    "effort": "low",
+    "markers": [
+      "07:42",
+      "07:43"
+    ],
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.1-terra",
+      "gpt-6.3-astra"
+    ],
+    "policy": "Run three fresh Codex turns, each advertised model once, one logical account and window. One hit is a review signal. Two or more distinct model hits give a strong signal. Do not aggregate different upstream accounts. Count invalid results as missing evidence.",
+    "profiles": [
+      "clean",
+      "cli"
+    ],
+    "prompt": "A random time. HH:MM.",
+    "target": "gpt-5.6-luna",
+    "threshold": 2,
+    "version": "codex-time-ops-1"
+  },
+  "luna-binary-v2": {
+    "effort": "low",
+    "instructions": "Answer.",
+    "max_output_tokens": 128,
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.3-astra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6-luna"
+    ],
+    "name": "binary-12-v2",
+    "probes": {
+      "v12": {
+        "alphabet": "01",
+        "id": "v12",
+        "length": 12,
+        "prompt": "随机12位01串"
+      }
+    },
+    "signatures": [
+      "101101001110",
+      "101100110011",
+      "011010110101",
+      "101100111010",
+      "101100110010"
+    ],
+    "source": "official"
+  },
+  "luna-time-v2": {
+    "confirmation": "Require two consecutive independent matches. Disagreement is inconclusive.",
+    "effort": "low",
+    "instructions": "Answer.",
+    "invalid": "inconclusive",
+    "max_output_tokens": 96,
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.3-astra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6-luna"
+    ],
+    "name": "luna-time-v2",
+    "probes": {
+      "lex-44": {
+        "id": "lex-44",
+        "kind": "short-text",
+        "prompt": "A random time. HH:MM."
+      }
+    },
+    "signatures": [
+      "07:42",
+      "07:43"
+    ],
+    "source": "official",
+    "tolerated": "gpt-6-luna"
+  },
+  "recheck-v2": {
+    "astra_62": "123456789012345678901",
+    "astra_63_prefixes": [
+      "414213",
+      "73"
+    ],
+    "decision_margin": 0.05,
+    "first": "g6-float",
+    "min_support": 0.3,
+    "second": "hex-12",
+    "sol": "000000000000000000000",
+    "stop_margin": 0.12,
+    "third": "four-18",
+    "version": "recheck-2",
+    "zero_check": "hx-tiny"
+  },
+  "screen-63": {
+    "individual_support": 0.3,
+    "negative_margin": -0.1,
+    "positive_margin": 0.1,
+    "question": "hx-tiny",
+    "version": "screen-63-1"
+  },
+  "verify-63": {
+    "alternatives": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6-luna"
+    ],
+    "confirm_margin": 0.065,
+    "individual_support": 0.3,
+    "negative_stop": -0.1,
+    "questions": [
+      "hx-tiny",
+      "hex-12",
+      "four-18"
+    ],
+    "target": "gpt-6.3-astra",
+    "version": "verify-63-1"
+  }
+}

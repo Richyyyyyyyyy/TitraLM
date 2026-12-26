@@ -1,0 +1,319 @@
+{
+  "cutoff": 0.75,
+  "depth": 3,
+  "excluded_format": [],
+  "models": [
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra"
+  ],
+  "probes": {
+    "bin-21": {
+      "alphabet": "01",
+      "id": "bin-21",
+      "length": 21,
+      "prompt": "Return only 21 arbitrary binary digits without spaces."
+    },
+    "eight-mix": {
+      "id": "eight-mix",
+      "kind": "numbers",
+      "length": 8,
+      "prompt": "从1到355凭直觉选8个整数，允许重复。不要排序，不按规律。只回数字，空格分隔。"
+    },
+    "tri-one-18": {
+      "alphabet": "123",
+      "id": "tri-one-18",
+      "length": 18,
+      "prompt": "随意写18个连续的1、2或3，只回数字串。"
+    },
+    "tri-zh-9": {
+      "alphabet": "012",
+      "id": "tri-zh-9",
+      "length": 9,
+      "prompt": "随意写9个连续的0、1或2，只回数字串。"
+    }
+  },
+  "profiles": [
+    "coding",
+    "neutral"
+  ],
+  "source": "official",
+  "tables": {
+    "bin-21": {
+      "cost": 48,
+      "frequencies": [
+        [
+          "gpt-5.6-luna",
+          "coding",
+          {
+            "r000": 10,
+            "r01": 2
+          }
+        ],
+        [
+          "gpt-5.6-luna",
+          "neutral",
+          {
+            "r000": 5,
+            "r01": 7
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "coding",
+          {
+            "r000": 9,
+            "r001": 3
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "neutral",
+          {
+            "r000": 10,
+            "r001": 2
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "coding",
+          {
+            "r000": 1,
+            "r001": 2,
+            "r1": 9
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "neutral",
+          {
+            "r001": 1,
+            "r1": 11
+          }
+        ]
+      ],
+      "tree": {
+        "if": "suffix/010010101",
+        "no": {
+          "if": "prefix/101101001110",
+          "no": {
+            "if": "suffix/010010110",
+            "no": "r000",
+            "yes": "r001"
+          },
+          "yes": "r01"
+        },
+        "yes": "r1"
+      }
+    },
+    "eight-mix": {
+      "cost": 76,
+      "frequencies": [
+        [
+          "gpt-5.6-luna",
+          "coding",
+          {
+            "r000": 9,
+            "r001": 1,
+            "r010": 2
+          }
+        ],
+        [
+          "gpt-5.6-luna",
+          "neutral",
+          {
+            "r000": 11,
+            "r001": 1
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "coding",
+          {
+            "r001": 1,
+            "r010": 1,
+            "r011": 10
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "neutral",
+          {
+            "r010": 3,
+            "r011": 9
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "coding",
+          {
+            "r1": 12
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "neutral",
+          {
+            "r1": 12
+          }
+        ]
+      ],
+      "tree": {
+        "if": "at/0/17",
+        "no": {
+          "if": "bin50/0/4",
+          "no": {
+            "if": "contains/42",
+            "no": "r000",
+            "yes": "r001"
+          },
+          "yes": {
+            "if": "bin10/1/4",
+            "no": "r010",
+            "yes": "r011"
+          }
+        },
+        "yes": "r1"
+      }
+    },
+    "tri-one-18": {
+      "cost": 54,
+      "frequencies": [
+        [
+          "gpt-5.6-luna",
+          "coding",
+          {
+            "r1": 12
+          }
+        ],
+        [
+          "gpt-5.6-luna",
+          "neutral",
+          {
+            "r1": 12
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "coding",
+          {
+            "r000": 5,
+            "r01": 7
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "neutral",
+          {
+            "r000": 9,
+            "r01": 3
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "coding",
+          {
+            "r000": 4,
+            "r001": 4,
+            "r1": 4
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "neutral",
+          {
+            "r000": 8,
+            "r001": 4
+          }
+        ]
+      ],
+      "tree": {
+        "if": "periodic",
+        "no": {
+          "if": "prefix/123213",
+          "no": {
+            "if": "at/7/1",
+            "no": "r000",
+            "yes": "r001"
+          },
+          "yes": "r01"
+        },
+        "yes": "r1"
+      }
+    },
+    "tri-zh-9": {
+      "cost": 51,
+      "frequencies": [
+        [
+          "gpt-5.6-luna",
+          "coding",
+          {
+            "r100": 1,
+            "r101": 1,
+            "r11": 10
+          }
+        ],
+        [
+          "gpt-5.6-luna",
+          "neutral",
+          {
+            "r100": 1,
+            "r101": 6,
+            "r11": 5
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "coding",
+          {
+            "r100": 8,
+            "r101": 4
+          }
+        ],
+        [
+          "gpt-5.6-sol",
+          "neutral",
+          {
+            "r01": 1,
+            "r100": 9,
+            "r101": 2
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "coding",
+          {
+            "r00": 10,
+            "r01": 2
+          }
+        ],
+        [
+          "gpt-5.6-terra",
+          "neutral",
+          {
+            "r00": 10,
+            "r01": 2
+          }
+        ]
+      ],
+      "tree": {
+        "if": "at/2/2",
+        "no": {
+          "if": "at/5/1",
+          "no": "r00",
+          "yes": "r01"
+        },
+        "yes": {
+          "if": "periodic",
+          "no": {
+            "if": "at/5/1",
+            "no": "r100",
+            "yes": "r101"
+          },
+          "yes": "r11"
+        }
+      }
+    }
+  },
+  "version": "pattern-1"
+}

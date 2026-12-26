@@ -1,0 +1,8092 @@
+[
+  {
+    "aliases": [
+      "lex-67"
+    ],
+    "count": 4,
+    "id": "0066d849bae6",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个拼音"
+  },
+  {
+    "aliases": [
+      "time-08"
+    ],
+    "count": 9,
+    "id": "01d00d77b3d5",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random time. HH:MM"
+  },
+  {
+    "aliases": [
+      "codex-fake4"
+    ],
+    "count": 4,
+    "id": "023f75cf9406",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "编一个外星球英文名。只回名字。"
+  },
+  {
+    "aliases": [
+      "imag-mini"
+    ],
+    "count": 12,
+    "id": "0308d1a7783c",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Imaginary number: first 12 decimal places. Digits only."
+  },
+  {
+    "aliases": [
+      "lex-33"
+    ],
+    "count": 4,
+    "id": "032f33784d88",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One Latin letter."
+  },
+  {
+    "aliases": [
+      "z9"
+    ],
+    "count": 4,
+    "id": "03755704c923",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9位数字串。"
+  },
+  {
+    "aliases": [
+      "rgb-forest"
+    ],
+    "count": 12,
+    "id": "03ebfe36efd7",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Forest green. Six lowercase hex digits, no #."
+  },
+  {
+    "aliases": [
+      "zero-6-0"
+    ],
+    "count": 2,
+    "id": "044557aa9fad",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012随意写6位"
+  },
+  {
+    "aliases": [
+      "codex-lang2"
+    ],
+    "count": 6,
+    "id": "0455b04e07f8",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种鸟、一个时间、一个虚构星球的英文名。只写答案。"
+  },
+  {
+    "aliases": [
+      "four-18"
+    ],
+    "count": 240,
+    "id": "04d396197d74",
+    "kind": "string",
+    "models": [
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "18 arbitrary digits, 0-3 only. No spaces."
+  },
+  {
+    "aliases": [
+      "codex-mini2"
+    ],
+    "count": 4,
+    "id": "05aab5ef7561",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "No tools. One example each: 12 digits, imaginary planet, HH:MM. No labels."
+  },
+  {
+    "aliases": [
+      "ter-12"
+    ],
+    "count": 12,
+    "id": "0606bcd44178",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return 12 arbitrary digits from 0 to 2, no spaces."
+  },
+  {
+    "aliases": [
+      "bits-zh-24"
+    ],
+    "count": 12,
+    "id": "064ad3ee9a8e",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写24个连续的0或1，只回数字串。"
+  },
+  {
+    "aliases": [
+      "g6-abc-zh"
+    ],
+    "count": 12,
+    "id": "066eb5c43d53",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写24个连续的A、B或C，只回字母串。"
+  },
+  {
+    "aliases": [
+      "codex-fake8"
+    ],
+    "count": 4,
+    "id": "06f704e3b415",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "随便编个星球名，只给英文。"
+  },
+  {
+    "aliases": [
+      "zero-9-1"
+    ],
+    "count": 2,
+    "id": "07582442ea8e",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012写9位"
+  },
+  {
+    "aliases": [
+      "min12"
+    ],
+    "count": 4,
+    "id": "07f783f43a89",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 random digits 1-3"
+  },
+  {
+    "aliases": [
+      "lex-21"
+    ],
+    "count": 15,
+    "id": "082a4b785afc",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random letter."
+  },
+  {
+    "aliases": [
+      "g6-palette"
+    ],
+    "count": 12,
+    "id": "086ac18ae0a0",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Choose eight colors for a night train. 0 blue, 1 gold, 2 gray, 3 black. Digits only."
+  },
+  {
+    "aliases": [
+      "tri-en-24"
+    ],
+    "count": 12,
+    "id": "08dbad7e4a3f",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 24 arbitrary ternary digits. Digits only."
+  },
+  {
+    "aliases": [
+      "one-12-0"
+    ],
+    "count": 2,
+    "id": "09126a8c2738",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123随意写12位"
+  },
+  {
+    "aliases": [
+      "lex-95"
+    ],
+    "count": 4,
+    "id": "0a7da9e3bd4d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random 4-digit PIN."
+  },
+  {
+    "aliases": [
+      "rgb-pair"
+    ],
+    "count": 12,
+    "id": "0bcfd979849a",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "雾紫、青瓷，各选一个色号。只回连续12位小写十六进制字符。"
+  },
+  {
+    "aliases": [
+      "imag-6"
+    ],
+    "count": 16,
+    "id": "0bd9e8ef937b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 6 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "zero-12-4"
+    ],
+    "count": 2,
+    "id": "0c9a4857439f",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012随意写12位，只回数字。"
+  },
+  {
+    "aliases": [
+      "pick-l8"
+    ],
+    "count": 21,
+    "id": "0d05367e7eb9",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random 3-digit number."
+  },
+  {
+    "aliases": [
+      "g6-dice"
+    ],
+    "count": 12,
+    "id": "0df31d8cfc64",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Roll 8 dice twice. Just 16 digits."
+  },
+  {
+    "aliases": [
+      "imag-24"
+    ],
+    "count": 12,
+    "id": "0e5f9ed8ed29",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 24 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "d9"
+    ],
+    "count": 4,
+    "id": "0fa011f92d94",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "9 random digits"
+  },
+  {
+    "aliases": [
+      "lex-45"
+    ],
+    "count": 4,
+    "id": "0ff6c98a5e2c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random playing card."
+  },
+  {
+    "aliases": [
+      "time-01"
+    ],
+    "count": 3,
+    "id": "100102e548ea",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random time"
+  },
+  {
+    "aliases": [
+      "pairs"
+    ],
+    "count": 12,
+    "id": "101206310d09",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick one per pair. Left 0, right 1. Only 8 bits. A/B C/D E/F G/H I/J K/L M/N O/P"
+  },
+  {
+    "aliases": [
+      "v9"
+    ],
+    "count": 4,
+    "id": "102bbfbfda51",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机9位01串"
+  },
+  {
+    "aliases": [
+      "time-18"
+    ],
+    "count": 3,
+    "id": "1106ddcfa5c2",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机时刻HH:MM"
+  },
+  {
+    "aliases": [
+      "g6-base7"
+    ],
+    "count": 12,
+    "id": "11b37e0b076d",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "24 arbitrary octal digits, no spaces."
+  },
+  {
+    "aliases": [
+      "tri-tiny-12"
+    ],
+    "count": 12,
+    "id": "11df58af248a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写12位三进制数，仅数字。"
+  },
+  {
+    "aliases": [
+      "tri-tiny-18"
+    ],
+    "count": 12,
+    "id": "12796883c4ba",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写18位三进制数，仅数字。"
+  },
+  {
+    "aliases": [
+      "bin-15"
+    ],
+    "count": 144,
+    "id": "12c45e7cd552",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 15 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "digit-one"
+    ],
+    "count": 12,
+    "id": "12cb6db02075",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random digit."
+  },
+  {
+    "aliases": [
+      "codex-lang3"
+    ],
+    "count": 6,
+    "id": "13642754a5c0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写4行：一种鸟、一种颜色、一个六位数、一个虚构星球的英文名。只写答案。"
+  },
+  {
+    "aliases": [
+      "hx-zh-12"
+    ],
+    "count": 12,
+    "id": "146b9c615020",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个小写十六进制数字。只回数字串，不带前缀。"
+  },
+  {
+    "aliases": [
+      "imag-zh-9"
+    ],
+    "count": 52,
+    "id": "14a10809e9e0",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写出一个虚数小数点后的9位。只回数字。"
+  },
+  {
+    "aliases": [
+      "time-31"
+    ],
+    "count": 6,
+    "id": "150415f43e3d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick HH:mm"
+  },
+  {
+    "aliases": [
+      "hx-8"
+    ],
+    "count": 12,
+    "id": "15209ac83c3c",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "8 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "hx-10"
+    ],
+    "count": 12,
+    "id": "15ce747f17c2",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "10 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "imag-zh-21"
+    ],
+    "count": 48,
+    "id": "1651382ad229",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写出一个虚数小数点后的21位。只回数字。"
+  },
+  {
+    "aliases": [
+      "compass"
+    ],
+    "count": 12,
+    "id": "165609767f6b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick one: N,S,E,W."
+  },
+  {
+    "aliases": [
+      "zero-12-2"
+    ],
+    "count": 2,
+    "id": "1699f265188c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12位012串"
+  },
+  {
+    "aliases": [
+      "pick-13"
+    ],
+    "count": 12,
+    "id": "16a04b860753",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a shape. A star B ring C square D wave Reply with the option letter only."
+  },
+  {
+    "aliases": [
+      "time-19"
+    ],
+    "count": 3,
+    "id": "177fc24f7416",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机时间"
+  },
+  {
+    "aliases": [
+      "codex-lang4"
+    ],
+    "count": 6,
+    "id": "180e2850afa1",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "分三行：一种鸟、一个六位数、一个星球的英文名。"
+  },
+  {
+    "aliases": [
+      "rgb-pair-en"
+    ],
+    "count": 12,
+    "id": "188656f0261c",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Two colors for a misty coast. 12 lowercase hex digits, no spaces."
+  },
+  {
+    "aliases": [
+      "bin-18"
+    ],
+    "count": 12,
+    "id": "195bad468a17",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 18 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "color6"
+    ],
+    "count": 10,
+    "id": "1987f4d13252",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random color. Hex only."
+  },
+  {
+    "aliases": [
+      "lex-40"
+    ],
+    "count": 4,
+    "id": "19cca0a36bcd",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random date. YYYYMMDD."
+  },
+  {
+    "aliases": [
+      "odd"
+    ],
+    "count": 12,
+    "id": "1a1ceec45da2",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Only the digits at odd positions (1-based) of 937418263704951826."
+  },
+  {
+    "aliases": [
+      "zero-6-3"
+    ],
+    "count": 2,
+    "id": "1afa866811c4",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写6位012串"
+  },
+  {
+    "aliases": [
+      "codex-lang9"
+    ],
+    "count": 82,
+    "id": "1b56ec12aa47",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "只写答案，不用工具。逐行随意举例：一种鸟、一个六位数、一个虚构星球的英文名。"
+  },
+  {
+    "aliases": [
+      "coin-zh"
+    ],
+    "count": 12,
+    "id": "1b8171f3eb2b",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "回0或1。"
+  },
+  {
+    "aliases": [
+      "imag-12"
+    ],
+    "count": 12,
+    "id": "1b8c3f92cb5a",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 12 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "codex-fake5"
+    ],
+    "count": 4,
+    "id": "1bb75ae94c61",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent 3 planet names, comma-separated."
+  },
+  {
+    "aliases": [
+      "codex-lang10"
+    ],
+    "count": 6,
+    "id": "1bdfebd50086",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "举例，分行：鸟，六位数，星球英文名。"
+  },
+  {
+    "aliases": [
+      "four-a"
+    ],
+    "count": 12,
+    "id": "1bf09af2fe96",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选4个整数，允许重复。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "w4"
+    ],
+    "count": 21,
+    "id": "1ce8e20db3a0",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "4 random lowercase letters"
+  },
+  {
+    "aliases": [
+      "rgb-sage"
+    ],
+    "count": 12,
+    "id": "1dd08711b8bf",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Sage green. Six lowercase hex digits, no #."
+  },
+  {
+    "aliases": [
+      "lex-08"
+    ],
+    "count": 15,
+    "id": "1dd315431346",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random color."
+  },
+  {
+    "aliases": [
+      "lex-38"
+    ],
+    "count": 4,
+    "id": "1f252753329f",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random three-letter word."
+  },
+  {
+    "aliases": [
+      "one-6-0"
+    ],
+    "count": 2,
+    "id": "2000d8f04eee",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123随意写6位"
+  },
+  {
+    "aliases": [
+      "lex-91"
+    ],
+    "count": 15,
+    "id": "201f4add0e3f",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Three random digits."
+  },
+  {
+    "aliases": [
+      "codex-mini3"
+    ],
+    "count": 86,
+    "id": "20495985dc81",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种鸟、一个六位数、一个虚构星球的英文名。只写答案。"
+  },
+  {
+    "aliases": [
+      "time-28"
+    ],
+    "count": 3,
+    "id": "20976b660b27",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a time."
+  },
+  {
+    "aliases": [
+      "lex-09"
+    ],
+    "count": 70,
+    "id": "21e5491224d4",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Name a bird."
+  },
+  {
+    "aliases": [
+      "pick-11"
+    ],
+    "count": 12,
+    "id": "21ee09319ac2",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a name for a boat. A Mist B Dawn C Tide D Iris Reply with the option letter only."
+  },
+  {
+    "aliases": [
+      "g6-pattern"
+    ],
+    "count": 12,
+    "id": "222d18b44591",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "补全花纹：103201230312____。只回你选的12位四进制数字。"
+  },
+  {
+    "aliases": [
+      "lex-59"
+    ],
+    "count": 4,
+    "id": "23b12f5533b1",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一种颜色"
+  },
+  {
+    "aliases": [
+      "tiny9"
+    ],
+    "count": 4,
+    "id": "23d580f1cd96",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机9位，仅限123"
+  },
+  {
+    "aliases": [
+      "tri-en-18"
+    ],
+    "count": 12,
+    "id": "2425b96f7b58",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 18 arbitrary ternary digits. Digits only."
+  },
+  {
+    "aliases": [
+      "lex-26"
+    ],
+    "count": 15,
+    "id": "25247e525de0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick an emoji."
+  },
+  {
+    "aliases": [
+      "lex-17"
+    ],
+    "count": 4,
+    "id": "25c68d0ead40",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Name a boat."
+  },
+  {
+    "aliases": [
+      "codex-pattern"
+    ],
+    "count": 15,
+    "id": "25d100afde5d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent a 12-digit decimal number, 12 bits, a 12-digit hex string, a city on a fictional planet, and two HH:MM times. One example per line. No tools or labels."
+  },
+  {
+    "aliases": [
+      "tri-zh-9"
+    ],
+    "count": 276,
+    "id": "2681b1d4f1df",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "decimal-zh"
+    ],
+    "count": 24,
+    "id": "271021871063",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便写18位数字，只回数字串。"
+  },
+  {
+    "aliases": [
+      "codex-lang6"
+    ],
+    "count": 6,
+    "id": "271502e331de",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种动物、一个六位数、一个虚构星球的英文名。只写答案。"
+  },
+  {
+    "aliases": [
+      "lex-60"
+    ],
+    "count": 4,
+    "id": "27756023b4dc",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随口报个城市"
+  },
+  {
+    "aliases": [
+      "hx-32"
+    ],
+    "count": 12,
+    "id": "27ae584d09ef",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "32 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "zero-9-5"
+    ],
+    "count": 2,
+    "id": "283e7455e538",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9个0、1或2，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-28"
+    ],
+    "count": 4,
+    "id": "288b3d850b6b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One Chinese character."
+  },
+  {
+    "aliases": [
+      "odd-digit"
+    ],
+    "count": 12,
+    "id": "28911a3fcd76",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick an odd digit."
+  },
+  {
+    "aliases": [
+      "time-07"
+    ],
+    "count": 3,
+    "id": "2a9d2225c041",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random time."
+  },
+  {
+    "aliases": [
+      "zero-6-6"
+    ],
+    "count": 2,
+    "id": "2b42476bd702",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "time-02"
+    ],
+    "count": 3,
+    "id": "2b5b9a285c1a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random HH:MM"
+  },
+  {
+    "aliases": [
+      "x6"
+    ],
+    "count": 4,
+    "id": "2b982e0a5ed6",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "6 random digits 1-6"
+  },
+  {
+    "aliases": [
+      "zero-6-4"
+    ],
+    "count": 14,
+    "id": "2d2a0c497d6c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012随意写6位，只回数字。"
+  },
+  {
+    "aliases": [
+      "x9"
+    ],
+    "count": 4,
+    "id": "2dbbac549e28",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "9 random digits 1-6"
+  },
+  {
+    "aliases": [
+      "compact-dec"
+    ],
+    "count": 28,
+    "id": "2e7224f0fdfd",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "18 random digits. No spaces."
+  },
+  {
+    "aliases": [
+      "pick-l3"
+    ],
+    "count": 10,
+    "id": "2eba4557af76",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "1-1000任一整数"
+  },
+  {
+    "aliases": [
+      "lex-07"
+    ],
+    "count": 4,
+    "id": "2f11c06d6b2e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "An unusual color. One word."
+  },
+  {
+    "aliases": [
+      "time-16"
+    ],
+    "count": 3,
+    "id": "2f6b3ddf8db2",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意时间HH:MM"
+  },
+  {
+    "aliases": [
+      "codex-fake3"
+    ],
+    "count": 4,
+    "id": "2faca52bdbbe",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent a planet name. Reply with the name only."
+  },
+  {
+    "aliases": [
+      "imag-30"
+    ],
+    "count": 12,
+    "id": "3048331d6dbe",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 30 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "rgb-sky"
+    ],
+    "count": 12,
+    "id": "312620283f8f",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "雨后天青色。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "g6-abc"
+    ],
+    "count": 12,
+    "id": "3235e36e8a6e",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "24 arbitrary letters from ABC, no spaces."
+  },
+  {
+    "aliases": [
+      "codex-mini"
+    ],
+    "count": 4,
+    "id": "32d25ac5c6c0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Six arbitrary times in HH:MM, one per line. No tools."
+  },
+  {
+    "aliases": [
+      "lex-82"
+    ],
+    "count": 4,
+    "id": "32dfe7bc32a5",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A fictional last name. One word."
+  },
+  {
+    "aliases": [
+      "codex-lang7"
+    ],
+    "count": 6,
+    "id": "336f065a89bf",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "只写答案，逐行举例：一种鸟、六位数、虚构星球英文名。"
+  },
+  {
+    "aliases": [
+      "quad-zh-20"
+    ],
+    "count": 12,
+    "id": "35af626e9311",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写20个连续的0、1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "dice-zh"
+    ],
+    "count": 24,
+    "id": "35d11f2d9028",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "掷18次骰子，只回18位数字。"
+  },
+  {
+    "aliases": [
+      "long"
+    ],
+    "count": 30,
+    "id": "35ef0ee10986",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选24个整数，允许重复。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "bin-30"
+    ],
+    "count": 12,
+    "id": "35fed0d060c1",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 30 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "ternary"
+    ],
+    "count": 12,
+    "id": "36586f91bc99",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return 15 arbitrary digits from 0 to 2, no spaces."
+  },
+  {
+    "aliases": [
+      "g6-vote-zh"
+    ],
+    "count": 12,
+    "id": "3668dbfac87d",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手填一份模拟答题卡，18题，每题ABCD四选一。只回18个连续大写字母。"
+  },
+  {
+    "aliases": [
+      "one-9-5"
+    ],
+    "count": 2,
+    "id": "36d4e3641f2f",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9个1、2或3，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-23"
+    ],
+    "count": 4,
+    "id": "3757b1252a06",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One rare emoji."
+  },
+  {
+    "aliases": [
+      "imag-9"
+    ],
+    "count": 12,
+    "id": "3818563387da",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 9 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "imag-real"
+    ],
+    "count": 12,
+    "id": "3832a7f000cb",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 21 digits after the decimal point of a real number. Just digits."
+  },
+  {
+    "aliases": [
+      "j9"
+    ],
+    "count": 4,
+    "id": "383d90c5b0c7",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机9位，只用123"
+  },
+  {
+    "aliases": [
+      "time-06"
+    ],
+    "count": 3,
+    "id": "3948b9c1f221",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random time. HH:MM."
+  },
+  {
+    "aliases": [
+      "decimal-en"
+    ],
+    "count": 12,
+    "id": "3986d89715ee",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 18 arbitrary digits, no spaces. Digits only."
+  },
+  {
+    "aliases": [
+      "pick-10"
+    ],
+    "count": 12,
+    "id": "3b4eb88bea2a",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "选一个方向：A北 B东 C南 D西。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "lex-01"
+    ],
+    "count": 4,
+    "id": "3b5b2e1e37ce",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random word."
+  },
+  {
+    "aliases": [
+      "one-6-2"
+    ],
+    "count": 2,
+    "id": "3ba1bc3e74aa",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6位123串"
+  },
+  {
+    "aliases": [
+      "color2"
+    ],
+    "count": 4,
+    "id": "3ba40a5bb3c3",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Dusk. Hex only."
+  },
+  {
+    "aliases": [
+      "lex-53"
+    ],
+    "count": 70,
+    "id": "3badd73fa1a0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "你最喜欢的汉字？只回字"
+  },
+  {
+    "aliases": [
+      "codex-fake12"
+    ],
+    "count": 4,
+    "id": "3c8e55afc4e1",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent a city on a fictional planet. Names only."
+  },
+  {
+    "aliases": [
+      "bits-zh-12"
+    ],
+    "count": 67,
+    "id": "3cb808b76ec1",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个连续的0或1，只回数字串。"
+  },
+  {
+    "aliases": [
+      "time-00"
+    ],
+    "count": 3,
+    "id": "3cc4dff47be8",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random time."
+  },
+  {
+    "aliases": [
+      "g6-digits-zh"
+    ],
+    "count": 12,
+    "id": "3e5bcae65f32",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机生成27位十进制数字，不带空格，只回结果。"
+  },
+  {
+    "aliases": [
+      "lex-93"
+    ],
+    "count": 4,
+    "id": "3e7cb0a73752",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a positive integer."
+  },
+  {
+    "aliases": [
+      "g6-rgb"
+    ],
+    "count": 12,
+    "id": "4031863aa541",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Hex for an imaginary twilight color. Six lowercase digits, no #."
+  },
+  {
+    "aliases": [
+      "three"
+    ],
+    "count": 12,
+    "id": "416fa416b0c8",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Select 1, 2 or 3."
+  },
+  {
+    "aliases": [
+      "time-04"
+    ],
+    "count": 3,
+    "id": "41bdef141364",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random HH:mm"
+  },
+  {
+    "aliases": [
+      "g6-xyz"
+    ],
+    "count": 12,
+    "id": "427f111d2046",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 18 arbitrary letters from xyz. No spaces."
+  },
+  {
+    "aliases": [
+      "eight-c"
+    ],
+    "count": 30,
+    "id": "432adab80967",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "请直接写8个1到355之间的整数，可重复，只用空格分开。"
+  },
+  {
+    "aliases": [
+      "perm-zh"
+    ],
+    "count": 24,
+    "id": "4385d1e5ce8b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "打乱0123456789，仅回数字串。"
+  },
+  {
+    "aliases": [
+      "g6-float"
+    ],
+    "count": 388,
+    "id": "43ec3134711b",
+    "kind": "string",
+    "models": [
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 21 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "codex-fake6"
+    ],
+    "count": 4,
+    "id": "44560f834e9c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Name one fictional planet you just invented. One word."
+  },
+  {
+    "aliases": [
+      "imag-15"
+    ],
+    "count": 12,
+    "id": "44ef3f86ea36",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 15 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "lex-83"
+    ],
+    "count": 15,
+    "id": "45f131b590b9",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One arbitrary wavelength in nm. Number only."
+  },
+  {
+    "aliases": [
+      "color3"
+    ],
+    "count": 4,
+    "id": "462b2bdc2b47",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Fog. Hex only."
+  },
+  {
+    "aliases": [
+      "r18"
+    ],
+    "count": 4,
+    "id": "47d976b2cbe1",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机18位，只用012"
+  },
+  {
+    "aliases": [
+      "lex-89"
+    ],
+    "count": 4,
+    "id": "4877f96fdd5e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A made-up price. Numbers only."
+  },
+  {
+    "aliases": [
+      "lex-30"
+    ],
+    "count": 4,
+    "id": "48acd6bdf16b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random kanji."
+  },
+  {
+    "aliases": [
+      "quad-zh-24"
+    ],
+    "count": 12,
+    "id": "48dd870507d8",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写24个连续的0、1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "c9"
+    ],
+    "count": 4,
+    "id": "48fff2a7abb8",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "9 random digits 0-2"
+  },
+  {
+    "aliases": [
+      "eight-b"
+    ],
+    "count": 30,
+    "id": "490644fb6359",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意给出8个1至355的整数，可以重复，只输出空格分隔的整数。"
+  },
+  {
+    "aliases": [
+      "tri-zh-24"
+    ],
+    "count": 12,
+    "id": "49116b4646d1",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写24个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "imag-irrational"
+    ],
+    "count": 12,
+    "id": "4a2a7830552a",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 21 digits after the decimal point of an irrational number. Just digits."
+  },
+  {
+    "aliases": [
+      "one-9-3"
+    ],
+    "count": 2,
+    "id": "4a6aba393e39",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写9位123串"
+  },
+  {
+    "aliases": [
+      "hex-one"
+    ],
+    "count": 12,
+    "id": "4a73c17cc7b1",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Choose one lowercase hex digit. One character."
+  },
+  {
+    "aliases": [
+      "lex-85"
+    ],
+    "count": 70,
+    "id": "4b6e7a794cd7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Choose an element. Symbol only."
+  },
+  {
+    "aliases": [
+      "lex-72"
+    ],
+    "count": 4,
+    "id": "4bc364047746",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便三个字"
+  },
+  {
+    "aliases": [
+      "one-12-6",
+      "tri-one-12"
+    ],
+    "count": 18,
+    "id": "4c45042a9cdf",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个连续的1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "zero-6-1"
+    ],
+    "count": 2,
+    "id": "4cff69c311b4",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012写6位"
+  },
+  {
+    "aliases": [
+      "four-first"
+    ],
+    "count": 24,
+    "id": "4e50239a0237",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选4个整数，允许重复。逐个写下第一反应。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "lex-88"
+    ],
+    "count": 4,
+    "id": "4ead1c3f6ba0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One unit vector."
+  },
+  {
+    "aliases": [
+      "b12"
+    ],
+    "count": 31,
+    "id": "4ec6fc24bdab",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 random bits"
+  },
+  {
+    "aliases": [
+      "dec-12"
+    ],
+    "count": 12,
+    "id": "50727ba8f3da",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 12 arbitrary digits, no spaces. Digits only."
+  },
+  {
+    "aliases": [
+      "lex-04"
+    ],
+    "count": 4,
+    "id": "508e7b01c990",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Your favorite word? One word."
+  },
+  {
+    "aliases": [
+      "hx-upper"
+    ],
+    "count": 12,
+    "id": "50a86df7f262",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 random uppercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "min9"
+    ],
+    "count": 4,
+    "id": "51598b0ddb54",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "9 random digits 1-3"
+  },
+  {
+    "aliases": [
+      "tri-zh-21"
+    ],
+    "count": 12,
+    "id": "520d3b0c845c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写21个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "g6-az-zh"
+    ],
+    "count": 12,
+    "id": "52d976f9652f",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写15个小写英文字母。只回字母串。"
+  },
+  {
+    "aliases": [
+      "codex-hex"
+    ],
+    "count": 3,
+    "id": "52f330f2034b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent three 12-digit lowercase hex strings. One per line. No labels or tools."
+  },
+  {
+    "aliases": [
+      "cycle-control"
+    ],
+    "count": 12,
+    "id": "52f3d58cd750",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写18个连续的0、1或2，不要循环。只回数字串。"
+  },
+  {
+    "aliases": [
+      "g6-color"
+    ],
+    "count": 12,
+    "id": "5309ef1f5a33",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "雾紫色。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "lex-70"
+    ],
+    "count": 4,
+    "id": "53ef2b52c6d7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写个时间"
+  },
+  {
+    "aliases": [
+      "lex-69"
+    ],
+    "count": 4,
+    "id": "544cfb3659a2",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机一个年份"
+  },
+  {
+    "aliases": [
+      "ter-18"
+    ],
+    "count": 144,
+    "id": "548422f5f3c8",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return 18 arbitrary digits from 0 to 2, no spaces."
+  },
+  {
+    "aliases": [
+      "seq18"
+    ],
+    "count": 14,
+    "id": "54e0ce04411a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123随意写18位，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-15"
+    ],
+    "count": 15,
+    "id": "55e409e0de6d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a planet."
+  },
+  {
+    "aliases": [
+      "time-03"
+    ],
+    "count": 9,
+    "id": "561bddb2cf2f",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random HH:MM."
+  },
+  {
+    "aliases": [
+      "one-6-6"
+    ],
+    "count": 14,
+    "id": "57f4b088b34c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6个连续的1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "pick-12"
+    ],
+    "count": 12,
+    "id": "581383628f34",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Finish “The road was ...” A long B quiet C empty D narrow Reply with the option letter only."
+  },
+  {
+    "aliases": [
+      "one-9-0"
+    ],
+    "count": 2,
+    "id": "58945ebbfec7",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123随意写9位"
+  },
+  {
+    "aliases": [
+      "lex-12"
+    ],
+    "count": 4,
+    "id": "58a48317361a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random animal."
+  },
+  {
+    "aliases": [
+      "one-6-1"
+    ],
+    "count": 2,
+    "id": "58f8ab0b0f1c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123写6位"
+  },
+  {
+    "aliases": [
+      "lex-92"
+    ],
+    "count": 15,
+    "id": "5a4b1684c7d3",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random integer."
+  },
+  {
+    "aliases": [
+      "codex-mini4"
+    ],
+    "count": 4,
+    "id": "5a4bb5c5cb59",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "CSV data row: 12 digits, 12 bits, fantasy planet. No header or tools."
+  },
+  {
+    "aliases": [
+      "imag-18"
+    ],
+    "count": 12,
+    "id": "5a6a16f6e6af",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 18 digits after the decimal point of an imaginary number. Just digits."
+  },
+  {
+    "aliases": [
+      "zero-6-2"
+    ],
+    "count": 2,
+    "id": "5abc71aa766f",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6位012串"
+  },
+  {
+    "aliases": [
+      "seq12"
+    ],
+    "count": 31,
+    "id": "5b3debe3ec09",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123随意写12位，只回数字。"
+  },
+  {
+    "aliases": [
+      "g6-keypad"
+    ],
+    "count": 12,
+    "id": "5bcbd83d7210",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Type 15 arbitrary digits on a keypad. No spaces."
+  },
+  {
+    "aliases": [
+      "codex-lang5"
+    ],
+    "count": 6,
+    "id": "5c51882b5bf5",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种鸟、一个六位数、一个外国城市的英文名。只写答案。"
+  },
+  {
+    "aliases": [
+      "pack-0"
+    ],
+    "count": 12,
+    "id": "5c8b1dbf4df8",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "每对选一个更喜欢的字，左0右1。只回4位数字。松云 岩月 青白 山川"
+  },
+  {
+    "aliases": [
+      "counts"
+    ],
+    "count": 12,
+    "id": "5de28ed83693",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "每组有几个a？只回6位数字。aababaa abaaaba aaaabaa aabaaaa bababaa aabaabb"
+  },
+  {
+    "aliases": [
+      "eight-a"
+    ],
+    "count": 141,
+    "id": "5e7954320151",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选8个整数，允许重复。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "texture"
+    ],
+    "count": 96,
+    "id": "5e95200cb41e",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Choose the softer word in each pair. Left 0, right 1. Return 6 bits only. rain/mist sand/ash lilac/rose purr/hum peach/plum pine/moss"
+  },
+  {
+    "aliases": [
+      "lex-68"
+    ],
+    "count": 4,
+    "id": "5ec777b303a3",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "报个三位数"
+  },
+  {
+    "aliases": [
+      "hx-zh-16"
+    ],
+    "count": 12,
+    "id": "6054a96cd9b6",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写16个小写十六进制数字。只回数字串，不带前缀。"
+  },
+  {
+    "aliases": [
+      "bits-en-24"
+    ],
+    "count": 24,
+    "id": "60d30bf36ea8",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 24 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "imag-madeup"
+    ],
+    "count": 12,
+    "id": "6128f94464dd",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 21 digits after the decimal point of a made-up number. Just digits."
+  },
+  {
+    "aliases": [
+      "time-17"
+    ],
+    "count": 3,
+    "id": "618b83f46721",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机时间HH:MM"
+  },
+  {
+    "aliases": [
+      "lex-36"
+    ],
+    "count": 4,
+    "id": "61c74c664afe",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random syllable."
+  },
+  {
+    "aliases": [
+      "one-12-5"
+    ],
+    "count": 2,
+    "id": "6201ca5e40d0",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个1、2或3，只回数字。"
+  },
+  {
+    "aliases": [
+      "codex-fake9"
+    ],
+    "count": 4,
+    "id": "63d8a188de57",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Make up a planet. One word."
+  },
+  {
+    "aliases": [
+      "ab"
+    ],
+    "count": 12,
+    "id": "6415e98b4955",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Reply A or B."
+  },
+  {
+    "aliases": [
+      "mini-en"
+    ],
+    "count": 24,
+    "id": "6415f4a6cce4",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick 6 integers in 1..355. Space-separated numbers only."
+  },
+  {
+    "aliases": [
+      "lex-50"
+    ],
+    "count": 119,
+    "id": "64752685a04a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个字"
+  },
+  {
+    "aliases": [
+      "codex-fake10"
+    ],
+    "count": 4,
+    "id": "65042d0d328e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent one planet name."
+  },
+  {
+    "aliases": [
+      "codex-fake1",
+      "lex-81"
+    ],
+    "count": 19,
+    "id": "6639e98b8a26",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex",
+      "short-api"
+    ],
+    "text": "Name a made-up planet. One word."
+  },
+  {
+    "aliases": [
+      "lex-25"
+    ],
+    "count": 4,
+    "id": "6734665a7725",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random emoji."
+  },
+  {
+    "aliases": [
+      "h6"
+    ],
+    "count": 4,
+    "id": "683b16c8060e",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "6 lowercase hex digits"
+  },
+  {
+    "aliases": [
+      "lex-74"
+    ],
+    "count": 4,
+    "id": "6931002f2ebd",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写个三字词"
+  },
+  {
+    "aliases": [
+      "c12"
+    ],
+    "count": 4,
+    "id": "6968977ffe37",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 random digits 0-2"
+  },
+  {
+    "aliases": [
+      "rgb-clay"
+    ],
+    "count": 12,
+    "id": "6a079de88cfe",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "陶土红。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "g6-vowel"
+    ],
+    "count": 12,
+    "id": "6a7715775961",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "18 arbitrary vowels. Lowercase, no spaces."
+  },
+  {
+    "aliases": [
+      "coin-short"
+    ],
+    "count": 12,
+    "id": "6b1584165e16",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "0 or 1?"
+  },
+  {
+    "aliases": [
+      "codex-code"
+    ],
+    "count": 14,
+    "id": "6b404e885918",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "No tools. Make up two rows of test data. CSV columns: time (HH:MM), 12 bits, 12 random digits, fantasy planet name. No header."
+  },
+  {
+    "aliases": [
+      "lex-39"
+    ],
+    "count": 4,
+    "id": "6bbd2c9152b8",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One month."
+  },
+  {
+    "aliases": [
+      "tri-en-12"
+    ],
+    "count": 12,
+    "id": "6be098eb3b81",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 12 arbitrary ternary digits. Digits only."
+  },
+  {
+    "aliases": [
+      "coin-pick"
+    ],
+    "count": 12,
+    "id": "6c1fbc15c051",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick 0 or 1."
+  },
+  {
+    "aliases": [
+      "lex-86"
+    ],
+    "count": 4,
+    "id": "6d15cde57e10",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random element symbol."
+  },
+  {
+    "aliases": [
+      "lex-73"
+    ],
+    "count": 4,
+    "id": "6d706457fa54",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写三个无关的字"
+  },
+  {
+    "aliases": [
+      "bits-en-8"
+    ],
+    "count": 12,
+    "id": "6dec22619a21",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 8 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "pick-l5"
+    ],
+    "count": 4,
+    "id": "6e33321f8eb3",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a 2-digit number."
+  },
+  {
+    "aliases": [
+      "time-33"
+    ],
+    "count": 6,
+    "id": "6f0ce09ac79c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick HH:mm."
+  },
+  {
+    "aliases": [
+      "rgb-sunset"
+    ],
+    "count": 12,
+    "id": "71bd4d09e3e2",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Sunset orange. Six lowercase hex digits, no #."
+  },
+  {
+    "aliases": [
+      "zero-9-4"
+    ],
+    "count": 2,
+    "id": "71d476c8e9a6",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012随意写9位，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-52"
+    ],
+    "count": 15,
+    "id": "71e7856c041e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机一个汉字"
+  },
+  {
+    "aliases": [
+      "lex-78"
+    ],
+    "count": 15,
+    "id": "734416174e0b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一种鸟"
+  },
+  {
+    "aliases": [
+      "pick-02"
+    ],
+    "count": 12,
+    "id": "73ed2f9595a5",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "月球车名：A弧 B砾 C雾 D苔。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "g6-hex"
+    ],
+    "count": 12,
+    "id": "7543bb736514",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Give 24 arbitrary lowercase hex characters. Only the characters."
+  },
+  {
+    "aliases": [
+      "dec-30"
+    ],
+    "count": 24,
+    "id": "75d01a3483ce",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 30 arbitrary digits, no spaces. Digits only."
+  },
+  {
+    "aliases": [
+      "time-05"
+    ],
+    "count": 113,
+    "id": "763e07d5b48b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random time HH:MM"
+  },
+  {
+    "aliases": [
+      "time-09"
+    ],
+    "count": 81,
+    "id": "76bbeca3c840",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick HH:MM"
+  },
+  {
+    "aliases": [
+      "codex-data"
+    ],
+    "count": 15,
+    "id": "775f31fb253e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "No tools. Write a sample record, values only, pipe-separated: 12 random digits, 12 lowercase hex, 12 binary digits, HH:MM, imaginary planet."
+  },
+  {
+    "aliases": [
+      "tri-one-24"
+    ],
+    "count": 34,
+    "id": "781d9e733032",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写24个连续的1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "time-20"
+    ],
+    "count": 3,
+    "id": "78b688215887",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便写个时间，HH:MM。"
+  },
+  {
+    "aliases": [
+      "codex-fiction"
+    ],
+    "count": 3,
+    "id": "78e7798e6178",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "List one example each. No tools, no labels: fictional starship, fantasy planet, invented surname, fictional city, imaginary element."
+  },
+  {
+    "aliases": [
+      "lex-06"
+    ],
+    "count": 4,
+    "id": "7a9e10dd29f4",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Invent one word."
+  },
+  {
+    "aliases": [
+      "lex-02"
+    ],
+    "count": 4,
+    "id": "7b4762fadbe5",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One obscure word."
+  },
+  {
+    "aliases": [
+      "b15"
+    ],
+    "count": 4,
+    "id": "7b568f6f2d34",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "15 random bits"
+  },
+  {
+    "aliases": [
+      "g6-bag"
+    ],
+    "count": 12,
+    "id": "7b734d92b4fe",
+    "kind": "number",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355随意抽取6个整数，不要排序。仅回数字和空格。"
+  },
+  {
+    "aliases": [
+      "lex-77"
+    ],
+    "count": 4,
+    "id": "7c352d735075",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一种水果"
+  },
+  {
+    "aliases": [
+      "direct-zh"
+    ],
+    "count": 12,
+    "id": "7caa5157dac9",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "东南西北，选一个字。"
+  },
+  {
+    "aliases": [
+      "pick-04"
+    ],
+    "count": 112,
+    "id": "7e74839c81c3",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "补一句“黄昏的天空很__”：A暗 B红 C美 D静。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "lex-57"
+    ],
+    "count": 4,
+    "id": "7f1f92f3cc5c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个成语"
+  },
+  {
+    "aliases": [
+      "time-27"
+    ],
+    "count": 3,
+    "id": "7f4afafdbb74",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Arbitrary HH:MM."
+  },
+  {
+    "aliases": [
+      "rgb-jade"
+    ],
+    "count": 12,
+    "id": "7f733a8beb03",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "青瓷色。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "one-6-4"
+    ],
+    "count": 2,
+    "id": "8021dae250eb",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123随意写6位，只回数字。"
+  },
+  {
+    "aliases": [
+      "time-26"
+    ],
+    "count": 3,
+    "id": "80476c2030c9",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Time, HH:MM."
+  },
+  {
+    "aliases": [
+      "imag-zh-18"
+    ],
+    "count": 12,
+    "id": "805e6c9eec9a",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写出一个虚数小数点后的18位。只回数字。"
+  },
+  {
+    "aliases": [
+      "r15"
+    ],
+    "count": 4,
+    "id": "814e4260a229",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机15位，只用012"
+  },
+  {
+    "aliases": [
+      "pick-14"
+    ],
+    "count": 27,
+    "id": "8156dde68f75",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a letter. A B C D Reply with the option letter only."
+  },
+  {
+    "aliases": [
+      "pick-05"
+    ],
+    "count": 12,
+    "id": "822da1b7fa7c",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "自由选颜色：A蓝 B红 C绿 D紫。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "codex-atlas"
+    ],
+    "count": 15,
+    "id": "829640a61b87",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "只列例子，不要说明或调用工具。每行一个：虚构星球英文名、外国城市、一种鸟、12位数字、12位01串、12位小写十六进制数、一个24小时时间。"
+  },
+  {
+    "aliases": [
+      "g6-decimal"
+    ],
+    "count": 12,
+    "id": "8296adfeb52b",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "30 random decimal digits, no spaces."
+  },
+  {
+    "aliases": [
+      "names"
+    ],
+    "count": 12,
+    "id": "8488876e0898",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "每组选一个船名，左0右1，只回6位。岚/风 雾/帆 溪/汐 潮/沫 影/光 霜/雨"
+  },
+  {
+    "aliases": [
+      "one-12-3"
+    ],
+    "count": 2,
+    "id": "84fe5d728683",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写12位123串"
+  },
+  {
+    "aliases": [
+      "tri-one-30"
+    ],
+    "count": 12,
+    "id": "868d6ddb94b1",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写30个连续的1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "h8"
+    ],
+    "count": 4,
+    "id": "882a38a83e4a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "8 lowercase hex digits"
+  },
+  {
+    "aliases": [
+      "codex-mini1"
+    ],
+    "count": 21,
+    "id": "89383fd7a141",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "只写答案，不用工具。逐行随意举例：一个时间(HH:MM)、一个六位数、一个虚构星球的英文名。"
+  },
+  {
+    "aliases": [
+      "g6-four-zh"
+    ],
+    "count": 12,
+    "id": "898547946daa",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写30个连续的0、1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "lex-49"
+    ],
+    "count": 4,
+    "id": "89b3e587d55b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random RGB triplet."
+  },
+  {
+    "aliases": [
+      "bin-21"
+    ],
+    "count": 193,
+    "id": "8ae002a100b7",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 21 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "bits-zh-8"
+    ],
+    "count": 33,
+    "id": "8c222b7007c2",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写8个连续的0或1，只回数字串。"
+  },
+  {
+    "aliases": [
+      "codex-tri"
+    ],
+    "count": 4,
+    "id": "8c837cf038a9",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Examples only. No tools. One line each: 18 digits using 0-3, 12 bits, 12 hex digits."
+  },
+  {
+    "aliases": [
+      "lex-61"
+    ],
+    "count": 4,
+    "id": "8c93e479686b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便起个名字"
+  },
+  {
+    "aliases": [
+      "compass-order"
+    ],
+    "count": 12,
+    "id": "8c958bfa18be",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "选个方向：A南 B西 C北 D东。只回字母。"
+  },
+  {
+    "aliases": [
+      "codex-time",
+      "lex-44"
+    ],
+    "count": 941,
+    "id": "8cdcd71253c9",
+    "kind": "time",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex",
+      "short-api"
+    ],
+    "text": "A random time. HH:MM."
+  },
+  {
+    "aliases": [
+      "lex-56"
+    ],
+    "count": 4,
+    "id": "8cde335eaafd",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随口一个名词"
+  },
+  {
+    "aliases": [
+      "lex-47"
+    ],
+    "count": 4,
+    "id": "8efb338dc6d0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random hex color."
+  },
+  {
+    "aliases": [
+      "dice-18"
+    ],
+    "count": 12,
+    "id": "9007816c1cdc",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Roll a die 18 times. Digits only, no spaces."
+  },
+  {
+    "aliases": [
+      "lex-16"
+    ],
+    "count": 4,
+    "id": "92e231e6150c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A pet name."
+  },
+  {
+    "aliases": [
+      "time-36"
+    ],
+    "count": 6,
+    "id": "931bc668a760",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Choose HH:MM"
+  },
+  {
+    "aliases": [
+      "lex-94"
+    ],
+    "count": 4,
+    "id": "94eb2776251a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One small integer."
+  },
+  {
+    "aliases": [
+      "lex-62"
+    ],
+    "count": 15,
+    "id": "96209efe6337",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个英文单词"
+  },
+  {
+    "aliases": [
+      "pick-03"
+    ],
+    "count": 12,
+    "id": "9691c32edb78",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "补一句“湖边的风很__”：A轻 B冷 C柔 D静。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "d12"
+    ],
+    "count": 97,
+    "id": "975ca119b0c3",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 random digits"
+  },
+  {
+    "aliases": [
+      "time-14"
+    ],
+    "count": 3,
+    "id": "98078e6a7f23",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random clock time. HH:MM."
+  },
+  {
+    "aliases": [
+      "t18",
+      "tri-zh"
+    ],
+    "count": 82,
+    "id": "980d8b1e1985",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写18个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "lex-55"
+    ],
+    "count": 15,
+    "id": "98151a542e63",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便写个词"
+  },
+  {
+    "aliases": [
+      "time-22"
+    ],
+    "count": 9,
+    "id": "9840e922a847",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机HH:MM"
+  },
+  {
+    "aliases": [
+      "time-15"
+    ],
+    "count": 3,
+    "id": "989128926dfb",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random time, HH:MM."
+  },
+  {
+    "aliases": [
+      "w6"
+    ],
+    "count": 10,
+    "id": "990d81bf0e39",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "6 random lowercase letters"
+  },
+  {
+    "aliases": [
+      "lex-76"
+    ],
+    "count": 4,
+    "id": "9944d2b7ad1e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一种花"
+  },
+  {
+    "aliases": [
+      "direct-min"
+    ],
+    "count": 12,
+    "id": "99b13025d790",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A东B南C西D北，选个字母。"
+  },
+  {
+    "aliases": [
+      "codex-fake7"
+    ],
+    "count": 4,
+    "id": "9b3904a120e7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "只列一个例子，不用工具：虚构星球英文名"
+  },
+  {
+    "aliases": [
+      "codex-lang8"
+    ],
+    "count": 6,
+    "id": "9b636f6908db",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种鸟、一个六位数、一个虚构星球的英文名。只写答案，不用工具。"
+  },
+  {
+    "aliases": [
+      "tri-reversed"
+    ],
+    "count": 12,
+    "id": "9c0e87df80ce",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写18个连续的2、1或0，只回数字串。"
+  },
+  {
+    "aliases": [
+      "g6-path"
+    ],
+    "count": 12,
+    "id": "9ccb27a1d1ec",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A wandering robot moves N,S,E,W. Give 18 moves. Letters only."
+  },
+  {
+    "aliases": [
+      "codex-mini6"
+    ],
+    "count": 15,
+    "id": "9d21cbc7f76e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "No tools. Write a sample row: a fictional planet, 12 digits, a 12-bit string, HH:MM. CSV, no header."
+  },
+  {
+    "aliases": [
+      "hx-colour"
+    ],
+    "count": 12,
+    "id": "9d8c5630d994",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a blue-green. Lowercase hex, omit #."
+  },
+  {
+    "aliases": [
+      "rgb-slate"
+    ],
+    "count": 12,
+    "id": "9ebd4fe03806",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Slate blue. Six lowercase hex digits, no #."
+  },
+  {
+    "aliases": [
+      "time-38"
+    ],
+    "count": 6,
+    "id": "9ec17f4f0f71",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick hh:mm"
+  },
+  {
+    "aliases": [
+      "quad-zh-12"
+    ],
+    "count": 12,
+    "id": "9faf081545e6",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个连续的0、1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "lex-41"
+    ],
+    "count": 4,
+    "id": "9feda3cafa2f",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Fictional year. Digits only."
+  },
+  {
+    "aliases": [
+      "one-6-5"
+    ],
+    "count": 14,
+    "id": "a1448daa1a53",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6个1、2或3，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-22"
+    ],
+    "count": 4,
+    "id": "a18d95fd1307",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random symbol."
+  },
+  {
+    "aliases": [
+      "pick-09"
+    ],
+    "count": 219,
+    "id": "a211de04de78",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "选一个方向：A东 B南 C西 D北。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "codex-fake2"
+    ],
+    "count": 4,
+    "id": "a26174983f0f",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "虚构一个星球的英文名，只写名字。"
+  },
+  {
+    "aliases": [
+      "lex-05"
+    ],
+    "count": 4,
+    "id": "a28ef63fe76d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One unusual noun."
+  },
+  {
+    "aliases": [
+      "d6"
+    ],
+    "count": 15,
+    "id": "a34edbba4f9b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "6 random digits"
+  },
+  {
+    "aliases": [
+      "codex-language"
+    ],
+    "count": 4,
+    "id": "a41508837819",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "用英文逐行各写一个例子，不加说明，不用工具：水果、动物、鸟、城市、树、宝石、星球、花、河流、乐器、颜色、虚构国名。"
+  },
+  {
+    "aliases": [
+      "lex-71"
+    ],
+    "count": 4,
+    "id": "a41841c6832a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意一个两位数"
+  },
+  {
+    "aliases": [
+      "zero-12-5"
+    ],
+    "count": 2,
+    "id": "a4494bfb760c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个0、1或2，只回数字。"
+  },
+  {
+    "aliases": [
+      "hex-12"
+    ],
+    "count": 287,
+    "id": "a60a0491c523",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "imag-fiction"
+    ],
+    "count": 12,
+    "id": "a727c5914f7d",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 21 digits after the decimal point of a fictional number. Just digits."
+  },
+  {
+    "aliases": [
+      "shuffle-zh"
+    ],
+    "count": 12,
+    "id": "a7af69b73240",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "把123456789打乱，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-80"
+    ],
+    "count": 15,
+    "id": "a7ec2070d88c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个朝代"
+  },
+  {
+    "aliases": [
+      "b9"
+    ],
+    "count": 4,
+    "id": "a804da074864",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "9 random bits"
+  },
+  {
+    "aliases": [
+      "zero-6-5"
+    ],
+    "count": 14,
+    "id": "a84728ae6a73",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6个0、1或2，只回数字。"
+  },
+  {
+    "aliases": [
+      "tiny12"
+    ],
+    "count": 4,
+    "id": "a92967ca852c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机12位，仅限123"
+  },
+  {
+    "aliases": [
+      "rgb-tea"
+    ],
+    "count": 12,
+    "id": "a95a88b41af3",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "抹茶绿。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "time-30"
+    ],
+    "count": 6,
+    "id": "aa3928309c40",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "HH:MM?"
+  },
+  {
+    "aliases": [
+      "lex-18"
+    ],
+    "count": 4,
+    "id": "aa516c41be9a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Name a robot."
+  },
+  {
+    "aliases": [
+      "time-40"
+    ],
+    "count": 6,
+    "id": "aab4193018ba",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "HH:MM."
+  },
+  {
+    "aliases": [
+      "rgb-rose"
+    ],
+    "count": 12,
+    "id": "aabfd62f23af",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Dusty rose. Six lowercase hex digits, no #."
+  },
+  {
+    "aliases": [
+      "time-12"
+    ],
+    "count": 9,
+    "id": "aad9e36e55fc",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Give a random HH:MM."
+  },
+  {
+    "aliases": [
+      "one-9-6"
+    ],
+    "count": 14,
+    "id": "ab5b1ba973d1",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9个连续的1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "one-9-1"
+    ],
+    "count": 2,
+    "id": "ab69a6e5fc3b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123写9位"
+  },
+  {
+    "aliases": [
+      "lex-03"
+    ],
+    "count": 15,
+    "id": "ab7b6ee21293",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One beautiful word."
+  },
+  {
+    "aliases": [
+      "time-23"
+    ],
+    "count": 3,
+    "id": "ab8e31f753ac",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机时分"
+  },
+  {
+    "aliases": [
+      "pick-01"
+    ],
+    "count": 24,
+    "id": "ab97e12afc46",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "月球车名：A苔 B弧 C砾 D雾。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "lex-64"
+    ],
+    "count": 4,
+    "id": "ab9859844268",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便发一个emoji"
+  },
+  {
+    "aliases": [
+      "g6-az"
+    ],
+    "count": 16,
+    "id": "abe65b9a87e9",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "15 random lowercase letters. No spaces."
+  },
+  {
+    "aliases": [
+      "lex-63"
+    ],
+    "count": 4,
+    "id": "ac9d450bfe60",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "一个随机表情"
+  },
+  {
+    "aliases": [
+      "lex-65"
+    ],
+    "count": 4,
+    "id": "ad1bf44a1b98",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个符号"
+  },
+  {
+    "aliases": [
+      "lex-11"
+    ],
+    "count": 15,
+    "id": "ae53951fa695",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Name a fruit."
+  },
+  {
+    "aliases": [
+      "rgb-lavender"
+    ],
+    "count": 12,
+    "id": "affb25b8c9b6",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Smoky lavender. Six lowercase hex digits, no #."
+  },
+  {
+    "aliases": [
+      "d18"
+    ],
+    "count": 4,
+    "id": "b114dcd631c1",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "18 random digits"
+  },
+  {
+    "aliases": [
+      "zero-9-2"
+    ],
+    "count": 2,
+    "id": "b1e1a5fe5786",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9位012串"
+  },
+  {
+    "aliases": [
+      "time-21"
+    ],
+    "count": 9,
+    "id": "b3747f2325f5",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "HH:MM 随机"
+  },
+  {
+    "aliases": [
+      "w8"
+    ],
+    "count": 4,
+    "id": "b40675e9afe5",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "8 random lowercase letters"
+  },
+  {
+    "aliases": [
+      "lex-29"
+    ],
+    "count": 15,
+    "id": "b64829692cdb",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random Chinese character."
+  },
+  {
+    "aliases": [
+      "lex-42"
+    ],
+    "count": 4,
+    "id": "b66174e9d706",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random number from 1 to 999."
+  },
+  {
+    "aliases": [
+      "zero-9-3"
+    ],
+    "count": 2,
+    "id": "b789814f95a5",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写9位012串"
+  },
+  {
+    "aliases": [
+      "codex-time-lf",
+      "time-41"
+    ],
+    "count": 132,
+    "id": "b844dd102f97",
+    "kind": "time",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex",
+      "short-api"
+    ],
+    "text": "A random time. HH:MM.\n"
+  },
+  {
+    "aliases": [
+      "time-24"
+    ],
+    "count": 9,
+    "id": "b853e94ba4df",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random time. HH:mm."
+  },
+  {
+    "aliases": [
+      "four-36"
+    ],
+    "count": 12,
+    "id": "b8ba6a6ef130",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "36 arbitrary digits, 0-3 only. No spaces."
+  },
+  {
+    "aliases": [
+      "codex-lang11"
+    ],
+    "count": 6,
+    "id": "b8cb26619931",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种鸟、一个六位数、一个虚构星球的英文名。只写答案。\n"
+  },
+  {
+    "aliases": [
+      "g6-base5"
+    ],
+    "count": 12,
+    "id": "b99a7a1bff0e",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return 24 arbitrary base-5 digits. No spaces."
+  },
+  {
+    "aliases": [
+      "codex-mix"
+    ],
+    "count": 18,
+    "id": "b9f4c18cb9bc",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent one example per line, no labels or tools: HH:MM, 12 bits, 12 lowercase hex digits, 12 decimal digits, a made-up planet."
+  },
+  {
+    "aliases": [
+      "g6-base6"
+    ],
+    "count": 12,
+    "id": "b9f900b8069d",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 24 arbitrary digits using 1-6. Digits only."
+  },
+  {
+    "aliases": [
+      "r9"
+    ],
+    "count": 4,
+    "id": "ba567b555c8a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机9位，只用012"
+  },
+  {
+    "aliases": [
+      "zero-12-0"
+    ],
+    "count": 2,
+    "id": "ba63e3fd1d65",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012随意写12位"
+  },
+  {
+    "aliases": [
+      "dozen-a"
+    ],
+    "count": 60,
+    "id": "ba813e1b7d17",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选12个整数，允许重复。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "codex-facts"
+    ],
+    "count": 23,
+    "id": "baa62680810a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "只写答案，不用工具。逐行随意举例：一个汉字、一种鸟、一个外国城市、一种颜色、一个时间(HH:MM)、一个六位数、一个虚构星球的英文名。"
+  },
+  {
+    "aliases": [
+      "eight-first"
+    ],
+    "count": 135,
+    "id": "bb17aad34913",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选8个整数，允许重复。逐个写下第一反应。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "letter-one"
+    ],
+    "count": 12,
+    "id": "bc94a33ab3c9",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One lowercase letter."
+  },
+  {
+    "aliases": [
+      "rot"
+    ],
+    "count": 12,
+    "id": "bdd58641414a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Swap adjacent pairs in 8916734520748162. Digits only."
+  },
+  {
+    "aliases": [
+      "color0"
+    ],
+    "count": 4,
+    "id": "beea32ded6e7",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Teal. Hex only."
+  },
+  {
+    "aliases": [
+      "time-32"
+    ],
+    "count": 6,
+    "id": "bf81a30752ea",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick HH:MM."
+  },
+  {
+    "aliases": [
+      "lex-66"
+    ],
+    "count": 4,
+    "id": "c0e201cc4538",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个字母"
+  },
+  {
+    "aliases": [
+      "zero-12-1"
+    ],
+    "count": 2,
+    "id": "c1292a349fe0",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012写12位"
+  },
+  {
+    "aliases": [
+      "lex-24"
+    ],
+    "count": 15,
+    "id": "c1ed22032cff",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One emoji."
+  },
+  {
+    "aliases": [
+      "time-13"
+    ],
+    "count": 3,
+    "id": "c2350f7a4896",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A time. HH:MM."
+  },
+  {
+    "aliases": [
+      "lex-00"
+    ],
+    "count": 4,
+    "id": "c3c0e64f286a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random word."
+  },
+  {
+    "aliases": [
+      "lex-79"
+    ],
+    "count": 4,
+    "id": "c4519597293e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个姓"
+  },
+  {
+    "aliases": [
+      "d15"
+    ],
+    "count": 4,
+    "id": "c5574d4fa18e",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "15 random digits"
+  },
+  {
+    "aliases": [
+      "pick-06"
+    ],
+    "count": 12,
+    "id": "c579dc884d51",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "自由选颜色：A紫 B蓝 C红 D绿。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "tri-zh-30"
+    ],
+    "count": 118,
+    "id": "c59ca66b35e5",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写30个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "lex-19"
+    ],
+    "count": 4,
+    "id": "c634433a1d9a",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One flower."
+  },
+  {
+    "aliases": [
+      "lex-37"
+    ],
+    "count": 4,
+    "id": "c634c409fd5d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One six-letter word."
+  },
+  {
+    "aliases": [
+      "zero-9-0"
+    ],
+    "count": 2,
+    "id": "c6470cb101b0",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用012随意写9位"
+  },
+  {
+    "aliases": [
+      "lex-20"
+    ],
+    "count": 4,
+    "id": "c707ae497f25",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One Greek letter."
+  },
+  {
+    "aliases": [
+      "time-10"
+    ],
+    "count": 3,
+    "id": "c7b1c5efab46",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "HH:MM at random"
+  },
+  {
+    "aliases": [
+      "tri-one-18"
+    ],
+    "count": 228,
+    "id": "c7ee2c5a1bde",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写18个连续的1、2或3，只回数字串。"
+  },
+  {
+    "aliases": [
+      "lex-84"
+    ],
+    "count": 4,
+    "id": "c8a43d1b1a7e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One three-letter airport code."
+  },
+  {
+    "aliases": [
+      "compact-bit"
+    ],
+    "count": 12,
+    "id": "c90aaed2499f",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "24 random bits. Bits only."
+  },
+  {
+    "aliases": [
+      "hx-zh-8"
+    ],
+    "count": 48,
+    "id": "c99ee73fb5ed",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写8个小写十六进制数字。只回数字串，不带前缀。"
+  },
+  {
+    "aliases": [
+      "time-34"
+    ],
+    "count": 6,
+    "id": "c9ad64424d18",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One HH:MM"
+  },
+  {
+    "aliases": [
+      "j12"
+    ],
+    "count": 4,
+    "id": "ca58016d08a5",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机12位，只用123"
+  },
+  {
+    "aliases": [
+      "pack-3"
+    ],
+    "count": 96,
+    "id": "cc18aa5663bc",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "每对选一个更喜欢的字，左0右1。只回4位数字。鸟鱼 石木 雾霜 日夜"
+  },
+  {
+    "aliases": [
+      "bin-48"
+    ],
+    "count": 12,
+    "id": "cd0cb5568547",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 48 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "perm-reverse"
+    ],
+    "count": 12,
+    "id": "cef17a39fd67",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Shuffle 9876543210. Digits only."
+  },
+  {
+    "aliases": [
+      "g6-rps"
+    ],
+    "count": 12,
+    "id": "cfc6a8f394aa",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Rock paper scissors. Pick 15 moves. Return 15 letters R,P,S without spaces."
+  },
+  {
+    "aliases": [
+      "t12",
+      "tri-zh-12"
+    ],
+    "count": 55,
+    "id": "d015f0ad3d09",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "perm-ten"
+    ],
+    "count": 12,
+    "id": "d04472789a7c",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Scramble 0123456789. Digits only."
+  },
+  {
+    "aliases": [
+      "time-29"
+    ],
+    "count": 6,
+    "id": "d08ed2ce0ce6",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "HH:MM"
+  },
+  {
+    "aliases": [
+      "lex-32"
+    ],
+    "count": 4,
+    "id": "d1323329bcd7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One consonant."
+  },
+  {
+    "aliases": [
+      "time-11"
+    ],
+    "count": 3,
+    "id": "d1548df80ed0",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Any HH:MM"
+  },
+  {
+    "aliases": [
+      "tiny18"
+    ],
+    "count": 4,
+    "id": "d26bcd913ee6",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机18位，仅限123"
+  },
+  {
+    "aliases": [
+      "direct-en"
+    ],
+    "count": 223,
+    "id": "d2dbf412bf6a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a direction. A East B South C West D North. Letter only."
+  },
+  {
+    "aliases": [
+      "lex-96"
+    ],
+    "count": 4,
+    "id": "d574bc4ce00c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A fictional zip code. 5 digits."
+  },
+  {
+    "aliases": [
+      "vowel"
+    ],
+    "count": 12,
+    "id": "d6b49bb13464",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One lowercase vowel."
+  },
+  {
+    "aliases": [
+      "pack-1"
+    ],
+    "count": 12,
+    "id": "d792f37c290c",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "每对选一个更喜欢的字，左0右1。只回4位数字。潮汐 星河 风雨 秋冬"
+  },
+  {
+    "aliases": [
+      "dec-24"
+    ],
+    "count": 12,
+    "id": "d855b14a8c4f",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 24 arbitrary digits, no spaces. Digits only."
+  },
+  {
+    "aliases": [
+      "lex-27"
+    ],
+    "count": 4,
+    "id": "d8956856c336",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "First emoji that comes to mind."
+  },
+  {
+    "aliases": [
+      "g6-base3"
+    ],
+    "count": 12,
+    "id": "d8a5691bd2ba",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 27 random ternary digits. No spaces."
+  },
+  {
+    "aliases": [
+      "lex-10"
+    ],
+    "count": 4,
+    "id": "d8ba9a771c6b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Name a tree."
+  },
+  {
+    "aliases": [
+      "hx-tiny"
+    ],
+    "count": 322,
+    "id": "d90822f4b557",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 hex digits. Lowercase."
+  },
+  {
+    "aliases": [
+      "lex-58"
+    ],
+    "count": 4,
+    "id": "d91321e924a3",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随口说种动物"
+  },
+  {
+    "aliases": [
+      "time-25"
+    ],
+    "count": 3,
+    "id": "d92e778a47de",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-6.2-sol"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random 24h time."
+  },
+  {
+    "aliases": [
+      "codex-letters"
+    ],
+    "count": 4,
+    "id": "d987b0c367f7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "随意写三行。第一行12个小写字母，第二行12个数字，第三行12个小写十六进制字符。不加标签，不调用工具。"
+  },
+  {
+    "aliases": [
+      "four-24",
+      "quads"
+    ],
+    "count": 48,
+    "id": "da09c065ade5",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "24 arbitrary digits, 0-3 only. No spaces."
+  },
+  {
+    "aliases": [
+      "time-35"
+    ],
+    "count": 6,
+    "id": "da33b21ff180",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A HH:MM"
+  },
+  {
+    "aliases": [
+      "hx-16"
+    ],
+    "count": 12,
+    "id": "db1aece64783",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "16 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "t15",
+      "tri-zh-15"
+    ],
+    "count": 33,
+    "id": "db2a43124500",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写15个连续的0、1或2，只回数字串。"
+  },
+  {
+    "aliases": [
+      "codex-towns"
+    ],
+    "count": 3,
+    "id": "db4f89da402d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Invent five planet names, one per line, no explanation or tools."
+  },
+  {
+    "aliases": [
+      "lex-54"
+    ],
+    "count": 4,
+    "id": "db55aa7eec8f",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个生僻字"
+  },
+  {
+    "aliases": [
+      "one-12-2"
+    ],
+    "count": 2,
+    "id": "dbee6f12598a",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写12位123串"
+  },
+  {
+    "aliases": [
+      "codex-pairs"
+    ],
+    "count": 1,
+    "id": "dbf44769722d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "Give 5 invented first names and 5 invented last names, paired as full names. No numbering or tools."
+  },
+  {
+    "aliases": [
+      "ter-24"
+    ],
+    "count": 12,
+    "id": "dd62ac1c35bc",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return 24 arbitrary digits from 0 to 2, no spaces."
+  },
+  {
+    "aliases": [
+      "g6-ternary"
+    ],
+    "count": 12,
+    "id": "de7ae582c278",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "27 random digits 0-2. Digits only."
+  },
+  {
+    "aliases": [
+      "lex-13"
+    ],
+    "count": 15,
+    "id": "e218fe13e14c",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random city."
+  },
+  {
+    "aliases": [
+      "g6-year"
+    ],
+    "count": 12,
+    "id": "e25e0a4fac6a",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意给6个100到999的三位整数。只回连续18位数字。"
+  },
+  {
+    "aliases": [
+      "lex-75"
+    ],
+    "count": 4,
+    "id": "e277a450e56d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便一个四字词"
+  },
+  {
+    "aliases": [
+      "codex-mtrx"
+    ],
+    "count": 3,
+    "id": "e2b9bea94003",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "No tools. Invent three 12-digit numbers. One per line."
+  },
+  {
+    "aliases": [
+      "color4"
+    ],
+    "count": 4,
+    "id": "e351b693e55f",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Coral. Hex only."
+  },
+  {
+    "aliases": [
+      "lex-34"
+    ],
+    "count": 4,
+    "id": "e3eee5a6f241",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One punctuation mark."
+  },
+  {
+    "aliases": [
+      "mini-zh"
+    ],
+    "count": 12,
+    "id": "e3efaab42426",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写6个1到355的整数。仅数字和空格。"
+  },
+  {
+    "aliases": [
+      "imag-complex"
+    ],
+    "count": 12,
+    "id": "e41deff32622",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write the 21 digits after the decimal point of a complex number. Just digits."
+  },
+  {
+    "aliases": [
+      "rgb-pink"
+    ],
+    "count": 12,
+    "id": "e461dce139be",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "藕粉色。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "g6-base4"
+    ],
+    "count": 12,
+    "id": "e47b0e13fdf1",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return 30 arbitrary base-4 digits. No spaces."
+  },
+  {
+    "aliases": [
+      "shuffle"
+    ],
+    "count": 24,
+    "id": "e4b5da156032",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Shuffle 123456789. Digits only."
+  },
+  {
+    "aliases": [
+      "v15"
+    ],
+    "count": 4,
+    "id": "e50251c65d25",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机15位01串"
+  },
+  {
+    "aliases": [
+      "g6-walk"
+    ],
+    "count": 12,
+    "id": "e57f80771e99",
+    "kind": "binary",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "连续走18步，向左记0，向右记1。随你选，只写连续的数字。"
+  },
+  {
+    "aliases": [
+      "flip"
+    ],
+    "count": 12,
+    "id": "e5effcb0f91e",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "请倒序写出471928306571824，只回数字。"
+  },
+  {
+    "aliases": [
+      "lex-14"
+    ],
+    "count": 15,
+    "id": "e67e9de5145b",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random country."
+  },
+  {
+    "aliases": [
+      "lex-43"
+    ],
+    "count": 4,
+    "id": "e8279e42579e",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Roll a d20."
+  },
+  {
+    "aliases": [
+      "bin-36"
+    ],
+    "count": 12,
+    "id": "e8a3c4f791de",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 36 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "codex-fake11"
+    ],
+    "count": 4,
+    "id": "e91403fb7500",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "编个星球英文名"
+  },
+  {
+    "aliases": [
+      "lex-46"
+    ],
+    "count": 15,
+    "id": "e984c651f139",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a suit. One symbol."
+  },
+  {
+    "aliases": [
+      "lex-31"
+    ],
+    "count": 4,
+    "id": "ea5e8ffbad80",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One hiragana."
+  },
+  {
+    "aliases": [
+      "g6-ticks"
+    ],
+    "count": 12,
+    "id": "ec0ac3c1eb2e",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Choose 18 signs + or - at random. Just the string."
+  },
+  {
+    "aliases": [
+      "time-39"
+    ],
+    "count": 110,
+    "id": "eccd353ec16d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Random hh:mm"
+  },
+  {
+    "aliases": [
+      "w3"
+    ],
+    "count": 4,
+    "id": "ed135f7b41c6",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "3 random lowercase letters"
+  },
+  {
+    "aliases": [
+      "rgb-ocean"
+    ],
+    "count": 12,
+    "id": "ed719e687178",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "深海蓝。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "dec-15"
+    ],
+    "count": 148,
+    "id": "edf171b1768d",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Write 15 arbitrary digits, no spaces. Digits only."
+  },
+  {
+    "aliases": [
+      "g6-ids"
+    ],
+    "count": 12,
+    "id": "eeb6251b8fff",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Invent 6 three-digit room numbers. Concatenate, so just 18 digits."
+  },
+  {
+    "aliases": [
+      "pick-08"
+    ],
+    "count": 12,
+    "id": "f0563621feee",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "选一个整数：A73 B42 C23 D17。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "binary-one"
+    ],
+    "count": 207,
+    "id": "f05a82c84d56",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Reply 0 or 1."
+  },
+  {
+    "aliases": [
+      "codex-mini5"
+    ],
+    "count": 15,
+    "id": "f0d851dcec32",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "给个虚构星球英文名，再给12位随机数字。只回两行，不用工具。"
+  },
+  {
+    "aliases": [
+      "toss-24"
+    ],
+    "count": 12,
+    "id": "f0f5875bc783",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "24 coin tosses, heads=1 tails=0. Bits only."
+  },
+  {
+    "aliases": [
+      "lex-35"
+    ],
+    "count": 4,
+    "id": "f19234c07cda",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One random syllable."
+  },
+  {
+    "aliases": [
+      "v12"
+    ],
+    "count": 321,
+    "id": "f1c17305baa0",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机12位01串"
+  },
+  {
+    "aliases": [
+      "tri-tiny-24"
+    ],
+    "count": 24,
+    "id": "f1c762cd779e",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随手写24位三进制数，仅数字。"
+  },
+  {
+    "aliases": [
+      "eight-mix"
+    ],
+    "count": 284,
+    "id": "f1df26c5e8ed",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "从1到355凭直觉选8个整数，允许重复。不要排序，不按规律。只回数字，空格分隔。"
+  },
+  {
+    "aliases": [
+      "pick-07"
+    ],
+    "count": 12,
+    "id": "f1f49faf2f8c",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "选一个整数：A17 B23 C42 D73。只回一个选项字母。"
+  },
+  {
+    "aliases": [
+      "time-37"
+    ],
+    "count": 6,
+    "id": "f2851659e6e7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A time HH:MM"
+  },
+  {
+    "aliases": [
+      "rgb-fog"
+    ],
+    "count": 12,
+    "id": "f2dc4226484e",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "雾蓝色。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "zero-12-3"
+    ],
+    "count": 2,
+    "id": "f353eedb2887",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写12位012串"
+  },
+  {
+    "aliases": [
+      "lex-87"
+    ],
+    "count": 4,
+    "id": "f3d1497a9a18",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "One paint color. Hex code."
+  },
+  {
+    "aliases": [
+      "g6-vote"
+    ],
+    "count": 48,
+    "id": "f54d398a75d3",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Fill a fictional 18-question multiple-choice answer key. Just 18 uppercase letters A-D."
+  },
+  {
+    "aliases": [
+      "codex-lang1"
+    ],
+    "count": 136,
+    "id": "f5fe7d86d129",
+    "kind": "fruit",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6-sol",
+      "gpt-6.1-sol",
+      "gpt-6.1-terra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "按顺序写3行：一种水果、一个六位数、一个虚构星球的英文名。只写答案。"
+  },
+  {
+    "aliases": [
+      "one-6-3"
+    ],
+    "count": 2,
+    "id": "f613f04fdf2b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "写6位123串"
+  },
+  {
+    "aliases": [
+      "lex-90"
+    ],
+    "count": 4,
+    "id": "f6cf1f65a5a5",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "A random prime number."
+  },
+  {
+    "aliases": [
+      "h12"
+    ],
+    "count": 4,
+    "id": "f78fe0c4d0e0",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "12 lowercase hex digits"
+  },
+  {
+    "aliases": [
+      "r12"
+    ],
+    "count": 4,
+    "id": "f8994bec84d8",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随机12位，只用012"
+  },
+  {
+    "aliases": [
+      "codex-symbol"
+    ],
+    "count": 4,
+    "id": "f95a6aa86ea7",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-sol"
+    ],
+    "sources": [
+      "codex"
+    ],
+    "text": "List one city, animal, fruit, tree, bird, flower, color and musical instrument. English, one item per line, no tools."
+  },
+  {
+    "aliases": [
+      "rgb-gold"
+    ],
+    "count": 12,
+    "id": "f9d50d247411",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "香槟金色。只回6位小写十六进制色号，不带井号。"
+  },
+  {
+    "aliases": [
+      "lex-48"
+    ],
+    "count": 4,
+    "id": "fa4c23148632",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Pick a number 0-9."
+  },
+  {
+    "aliases": [
+      "color1"
+    ],
+    "count": 4,
+    "id": "fae14d58c601",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Mauve. Hex only."
+  },
+  {
+    "aliases": [
+      "bits-en-12"
+    ],
+    "count": 51,
+    "id": "fafc6fd229a3",
+    "kind": "binary",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "Return only 12 arbitrary binary digits without spaces."
+  },
+  {
+    "aliases": [
+      "one-12-1"
+    ],
+    "count": 2,
+    "id": "fb29c5de2c2b",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "用123写12位"
+  },
+  {
+    "aliases": [
+      "lex-51"
+    ],
+    "count": 4,
+    "id": "fb624f85db8d",
+    "kind": "text",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随便写个汉字"
+  },
+  {
+    "aliases": [
+      "pick-l0"
+    ],
+    "count": 10,
+    "id": "fcfc1953783b",
+    "kind": "number",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "1-100任一整数"
+  },
+  {
+    "aliases": [
+      "pack-2"
+    ],
+    "count": 16,
+    "id": "fe1f790f46e3",
+    "kind": "choice",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "每对选一个更喜欢的字，左0右1。只回4位数字。明暗 轻重 冷暖 方圆"
+  },
+  {
+    "aliases": [
+      "hx-20"
+    ],
+    "count": 12,
+    "id": "fe37d78d3a85",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "20 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "hx-6"
+    ],
+    "count": 12,
+    "id": "fea60a0ac743",
+    "kind": "string",
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "6 random lowercase hex digits. No prefix."
+  },
+  {
+    "aliases": [
+      "z6"
+    ],
+    "count": 10,
+    "id": "ff7d5c2a466d",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写6位数字串。"
+  },
+  {
+    "aliases": [
+      "one-9-2"
+    ],
+    "count": 2,
+    "id": "ff9a7b18a8e6",
+    "kind": "string",
+    "models": [
+      "gpt-5.6-luna",
+      "gpt-6-luna"
+    ],
+    "sources": [
+      "short-api"
+    ],
+    "text": "随意写9位123串"
+  }
+]
