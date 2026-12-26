@@ -1,6 +1,7 @@
 import evidence from '../library/evidence.json';
 import progressive from '../library/progressive.json';
 import { core, type State, type Outcome } from './detector';
+import type { Comparison, Method } from './compare';
 
 type Count = { n: number; correct: number };
 const counts: Record<string, Count> = {
@@ -73,4 +74,17 @@ export function assess(s: State, outcome: Outcome, p: Policy): Assessment {
     }
   }
   return assertDecision(p, result, basis);
+}
+
+export function assessComparison(method: Method, v: Comparison, p: Policy, finished: boolean) {
+  const choice = v.decision ?? null;
+  if (method !== 'all') return assertDecision(p, choice, choice ? method + '|' + choice : null);
+  const rounds = v.rounds ?? [];
+  // An early ranking may have a reference, but an undecided final result
+  // cannot inherit its confidence or pass even a rule-only assertion.
+  const reference =
+    v.top && (!finished || choice) && rounds.length && rounds.every((r) => r.used)
+      ? 'progressive|' + rounds.length + (choice ? '-strong' : '-early')
+      : null;
+  return assertDecision(p, choice, reference);
 }

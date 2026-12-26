@@ -1,4 +1,4 @@
-import { assess, assertDecision, type Assessment, type Policy, type Verdict } from './confidence';
+import { assess, assessComparison, type Assessment, type Policy, type Verdict } from './confidence';
 import evidence from '../library/evidence.json';
 import {
   Activity,
@@ -59,7 +59,17 @@ import {
   type Status,
   type Mark,
 } from './detector';
-import { compare, methods, valid, formatModel, type Method, type Inputs } from './compare';
+import {
+  compare,
+  methods,
+  valid,
+  formatModel,
+  phaseOf,
+  decisionLabel,
+  type Method,
+  type Inputs,
+  type Comparison,
+} from './compare';
 import catalog from '../library/catalog.json';
 import bank from '../library/fingerprints.json';
 import rules from '../library/rules.json';
@@ -80,6 +90,13 @@ type Snapshot = {
   result: Outcome;
   assertion: Assessment;
 };
+type VersionRecord = {
+  time: string;
+  method: Method;
+  comparison: Comparison;
+  assertion: Assessment;
+};
+type RecordItem = Snapshot | VersionRecord;
 
 const el = <T extends HTMLElement = HTMLElement>(selector: string) => {
   const element = document.querySelector<T>(selector);
@@ -127,7 +144,7 @@ const drafts: Record<Mode, State> = { single: empty(), double: empty('double'), 
 let state = drafts.single;
 let demo = false;
 let snapshot: Snapshot | null = null;
-const history: Snapshot[] = [];
+const history: RecordItem[] = [];
 const prevProbe: Record<Probe, string> = { fruit: '', time: '' };
 let page: Page = 'check';
 let lastToast = 0;
@@ -310,7 +327,7 @@ function cutoff(p: Policy) {
 }
 function policyButton(p: Policy) {
   return `<button type="button" data-action="policy" class="policy-btn" aria-label="设置断言条件"><span>${icon(SlidersHorizontal, 16)}断言条件</span>
-     <span class="policy-value">${expectation(p.expected)} · ${cutoff(p)}</span>${icon(ChevronRight, 15)}</button>`;
+     <span class="policy-value">${p.expected ? expectation(p.expected) + ' · ' + cutoff(p) : '选择预期型号（可选）'}</span>${icon(ChevronRight, 15)}</button>`;
 }
 
 function confidenceLine(x: Assessment) {
@@ -323,7 +340,7 @@ function metrics(x: Assessment, extra = '') {
   const sample = x.sample;
   const explanation =
     sample && x.reference?.startsWith('progressive|')
-      ? `在开发回放中，同一轮、相同判断阶段的 ${sample.n} 组里，首选正确 ${sample.correct} 组。百分比为这个比例的 Wilson 95% 下界。回放由不同短题的样本组合而成，并非单个账号的识别概率。`
+      ? `在开发回放中，同一轮、相同判断阶段的 ${sample.n} 组里，首选正确 ${sample.correct} 组。参考置信度为这个比例的 Wilson 95% 下界。它与本轮的候选权重分开计算，两者都不能证明模型身份。`
       : sample
         ? `过去给出相同判断的 ${sample.n} 个样本中，${sample.correct} 个与已知结果一致。上面显示的是这个比例的保守估计（Wilson 95% 下界），它不能代表本次模型身份的概率。`
         : x.observed
@@ -376,6 +393,7 @@ function applyPolicy() {
   dialog.close();
   if (page === 'compare') {
     versionPolicy = p;
+    if (finished) storeComparison(false);
     comparePage();
   } else {
     policy = p;
@@ -389,18 +407,8 @@ function applyPolicy() {
   }
   toast('已应用断言条件');
 }
-function versionAssessment() {
-  const v = compare(method, replies);
-  const choice = v.decision;
-  if (method === 'all') {
-    const active = v.rounds ?? [];
-    const group =
-      v.top && active.length && active.every((x) => x.used)
-        ? 'progressive|' + active.length + (choice ? '-strong' : '-early')
-        : null;
-    return assertDecision(versionPolicy, choice ?? null, group);
-  }
-  return assertDecision(versionPolicy, choice || null, choice ? method + '|' + choice : null);
+function versionAssessment(v: Comparison) {
+  return assessComparison(method, v, versionPolicy, finished || !v.next);
 }
 function crossFields() {
   const item = (m: string, i: number) =>
@@ -458,9 +466,9 @@ function selectMode(mode: Mode) {
   el<HTMLButtonElement>('[data-mode="' + mode + '"]').focus({ preventScroll: true });
 }
 
-function setHistory() {
-  if (!snapshot || snapshot.example) return;
-  history.unshift(snapshot);
+function setHistory(item: RecordItem) {
+  if ('example' in item && item.example) return;
+  history.unshift(item);
   if (history.length > 50) history.length = 50;
   navigation();
 }
@@ -488,7 +496,7 @@ function detect() {
     result,
     assertion: assess(state, result, policy),
   };
-  setHistory();
+  setHistory(snapshot);
   renderResult();
   if (matchMedia('(max-width: 800px)').matches)
     el('#result').scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -648,10 +656,25 @@ async function pasteAnswer(index: number) {
   }
 }
 
-function nameOf(r: Snapshot) {
+function nameOf(r: RecordItem) {
+  if ('comparison' in r) return methods[r.method] + ' · ' + r.comparison.used.length + ' 题';
   return modes[r.mode] + (r.mode === 'single' ? ' · ' + probeNames[r.probe] : '');
 }
-function share(r: Snapshot) {
+function share(r: RecordItem) {
+  if ('comparison' in r) {
+    const a = r.assertion;
+    const v = r.comparison;
+    return [
+      'TitraLM · ' + nameOf(r),
+      '识别结果 · ' + decisionLabel(v),
+      !v.decision && v.top ? '暂时首选 · ' + formatModel(v.top) + '（证据不足）' : '',
+      a.confidence !== null ? '参考置信度 ' + a.confidence.toFixed(1) + '%' : '参考置信度暂无',
+      a.expected ? '断言' + labels[a.verdict] + ' · ' + expectation(a.expected) + ' · ' + cutoff(a) : '',
+      '仅比较库内候选，不能证明实际模型身份。',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
   const rows = r.result.rows.map((x) => x.label + ' ' + markName[x.mark]).join('，');
   return [
     'TitraLM · ' + nameOf(r) + (r.example ? '（示例）' : ''),
@@ -669,13 +692,34 @@ function share(r: Snapshot) {
   ].join('\n');
 }
 
-let opened: Snapshot | null = null;
+let opened: RecordItem | null = null;
+function versionBody(item: VersionRecord) {
+  const v = item.comparison;
+  const note = v.decision
+    ? '在本轮候选中，回答符合该判断。'
+    : v.top
+      ? '首选为 ' + formatModel(v.top) + '，证据不足。'
+      : '没有足够的证据区分候选型号。';
+  const trace =
+    v.rounds
+      ?.map(
+        (r, i) =>
+          `<p>第 ${i + 1} 题 · ${!r.used ? '未计分' : r.top ? '当时最像 ' + formatModel(r.top) : '候选并列'}</p>`
+      )
+      .join('') ?? '';
+  return `<div class="outcome"><h3>${decisionLabel(v)}</h3>${confidenceLine(item.assertion)}
+    <p>${note}</p>${metrics(item.assertion, trace)}</div>`;
+}
 function renderHistory() {
   const rows = history
     .map(
       (h, i) => `<button type="button" data-record="${i}" class="history-row">
-    <span class="record-type">${icon(modeIcons[h.mode], 19)}${nameOf(h)}</span>
-    <span class="badge ${h.result.status}">${h.result.title}</span>
+    <span class="record-type">${icon('comparison' in h ? ScanLine : modeIcons[h.mode], 19)}${nameOf(h)}</span>
+    ${
+      'comparison' in h
+        ? `<span class="badge ${h.comparison.decision ? 'version-label' : 'unsure'}">${decisionLabel(h.comparison)}</span>`
+        : `<span class="badge ${h.result.status}">${h.result.title}</span>`
+    }
     <time>${formatDate(h.time)}</time>${icon(ChevronRight, 17)}</button>`
     )
     .join('');
@@ -689,7 +733,7 @@ function renderHistory() {
     <section class="panel records">${
       rows ||
       `<div class="empty-history">${icon(History, 46, 1.3)}<h2>还没有检测记录</h2>
-    <p>在检测台完成一次检测后，结果摘要会显示在这里。</p><a class="primary" href="#check">前往检测台${icon(ArrowRight, 17)}</a></div>`
+    <p>完成 Luna快测或结束型号识别后，结果摘要会显示在这里。</p><a class="primary" href="#check">前往检测台${icon(ArrowRight, 17)}</a></div>`
     }</section>`;
 }
 
@@ -821,16 +865,71 @@ function detail(id: string) {
 let method: Method = 'all';
 let replies: Inputs = {};
 let pendingText = '';
+let finished = false;
+let continuing = false;
+let savedVersion: VersionRecord | null = null;
+function resetComparison() {
+  replies = {};
+  pendingText = '';
+  finished = false;
+  continuing = false;
+  savedVersion = null;
+  comparePage();
+}
+function comparisonRecord(): VersionRecord {
+  const comparison = compare(method, replies);
+  const assertion = versionAssessment(comparison);
+  if (finished) delete comparison.next;
+  return { time: new Date().toISOString(), method, comparison, assertion };
+}
+
+function storeComparison(newResult: boolean) {
+  const record = comparisonRecord();
+  const position = savedVersion ? history.indexOf(savedVersion) : -1;
+  if (position >= 0) {
+    if (!newResult) record.time = history[position].time;
+    history[position] = record;
+  } else if (newResult) setHistory(record);
+  savedVersion = record;
+}
+
+function finishComparison() {
+  if (finished || !Object.keys(replies).length) return;
+  finished = true;
+  continuing = false;
+  pendingText = '';
+  storeComparison(true);
+  comparePage();
+  el('#result').focus({ preventScroll: true });
+  if (matchMedia('(max-width: 800px)').matches) el('#result').scrollIntoView({ block: 'start' });
+  toast('本轮结果已保存到记录');
+}
+
+function advance(answer: string) {
+  const current = compare(method, replies);
+  if (!current.next || phaseOf(current, finished, continuing) !== 'asking') return;
+  replies[current.next.id] = answer;
+  pendingText = '';
+  continuing = false;
+  const v = compare(method, replies);
+  if (!v.next) return finishComparison();
+  comparePage();
+  if (v.decision) el<HTMLButtonElement>('[data-action="finish-comparison"]').focus({ preventScroll: true });
+  if (method === 'all' && matchMedia('(max-width: 800px)').matches)
+    el('#result').scrollIntoView({ block: 'start' });
+}
 function comparePage() {
   const v = compare(method, replies);
   const p = v.next;
+  const evaluation = versionAssessment(v);
   const order = (Object.keys(methods) as Method[])
     .map((k) => `<option value="${k}" ${method === k ? 'selected' : ''}>${methods[k]}</option>`)
     .join('');
   if (method === 'all') {
-    const evaluation = versionAssessment();
+    const phase = phaseOf(v, finished, continuing);
     main.innerHTML = fullView({
       result: v,
+      phase,
       options: order,
       flask,
       icon,
@@ -838,8 +937,9 @@ function comparePage() {
       edit: policyButton(versionPolicy),
       confidence: confidenceLine(evaluation),
       assessment: metrics(evaluation),
+      assertion: evaluation,
     });
-    if (p) el<HTMLTextAreaElement>('#current-answer').value = pendingText;
+    if (phase === 'asking') el<HTMLTextAreaElement>('#current-answer').value = pendingText;
     return;
   }
   const first = `<div class="page-title"><div><h1>型号识别</h1>
@@ -877,13 +977,14 @@ function comparePage() {
     ${
       p
         ? `<div class="waiting">${flask}<h3>${v.used.length ? '继续补问' : '等待回答'}</h3><p>${method === 'screen' ? '本轮仅一题，证据不足时不作判定。' : '本轮最多三题，证据足够会提前停止。'}</p></div>`
-        : `<div class="compared"><div class="signal-icon">${icon(SlidersHorizontal, 26)}</div><h3>${v.decision ? (v.decision === 'other' ? '不像 GPT-6.3 Astra' : formatModel(v.decision)) : '暂时无法判断'}</h3>${confidenceLine(versionAssessment())}
+        : `<div class="compared"><div class="signal-icon">${icon(SlidersHorizontal, 26)}</div><h3>${decisionLabel(v)}</h3>${confidenceLine(evaluation)}
        <p>${v.decision ? (v.decision === 'other' ? '更接近其他候选，无法确认是哪一款。' : '在所选型号中，回答最像这款模型。') : '几款型号的回答太接近，暂时分不出来。'}</p>
-       ${metrics(versionAssessment(), `${ranked.length ? '<h4 class="rank-title">候选排序权重</h4>' : ''}${ranked.map(([m, w]) => `<div class="rank"><span>${formatModel(m)}</span><meter value="${w}" min="0" max="1"></meter><b>${w > 0.9995 ? '&gt;99.9' : w < 0.0005 ? '&lt;0.1' : (100 * w).toFixed(1)}%</b></div>`).join('')}`)}
-       <button class="secondary" data-action="save-comparison">${icon(Download, 16)}导出比对结果</button></div>`
+       ${metrics(evaluation, `${ranked.length ? '<h4 class="rank-title">候选排序权重</h4>' : ''}${ranked.map(([m, w]) => `<div class="rank"><span>${formatModel(m)}</span><meter aria-label="${formatModel(m)} 相对权重" value="${w}" min="0" max="1"></meter><b>${w > 0.9995 ? '&gt;99.9' : w < 0.0005 ? '&lt;0.1' : (100 * w).toFixed(1)}%</b></div>`).join('')}`)}
+       <div class="report-actions"><button class="secondary" data-action="copy-comparison">${icon(Copy, 16)}复制摘要</button>
+       <button class="secondary" data-action="save-comparison">${icon(Download, 16)}导出结果</button></div></div>`
     }
     ${policyButton(versionPolicy)}<div class="boundary">${icon(Info, 18)}<span>${tip}</span></div></section></div>
-    <p class="catalog-note">候选范围为 ${v.models.map(formatModel).join('、')}。版本比对仅在本页临时运行，不写入检测记录。</p>`;
+    <p class="catalog-note">候选范围为 ${v.models.map(formatModel).join('、')}。完成后只在本页保留结果摘要。</p>`;
   if (p) el<HTMLTextAreaElement>('#current-answer').value = pendingText;
 }
 function methodPage() {
@@ -898,8 +999,10 @@ function methodPage() {
    <p>默认预期不像 Luna，最低参考置信度 80%。达到门槛且符合预期为通过，不符合为不通过，证据不足或缺少校准为未决。可修改预期和门槛。扩展项不增加置信度。版本比对需自行指定预期型号。</p><h3>什么时候需要进一步复核</h3>
       <p>如果多个型号在同一账号下都出现异常特征，可固定一个型号，分别新开三次会话发送 ModelTrace 的整数题，再在本地检测。结果依然只是行为证据。不要自动停用账号。</p>
       <p><a class="text-link" href="https://github.com/xqy2006/ModelTrace" target="_blank" rel="noopener noreferrer">了解 ModelTrace ${icon(ArrowUpRight, 15)}</a></p>
-      <h3>全库渐进识别</h3><p>从全部 11 款型号开始。第 1 题后会根据候选的区别选择下一题，最多 8 题。试验用 66 组不同问题的样本拼成交叉回放，用于比较选题方法，不能代替真实会话验证。</p><h3>专项比对</h3><p>指纹库还支持在固定候选中比对 GPT-5.6 与 GPT-6 系列。根据已收集的匿名样本估计回答的相似度和区分度，再选择下一题。展示的是排序权重，没有经过概率校准。</p>
-      <a class="text-link" href="#compare">试用版本比对${icon(ArrowRight, 16)}</a>
+      <h3>全库渐进识别</h3><p>从全部 11 款型号开始，按每次回答选下一题。出现明确判断时自动暂停，可以结束或继续复核，最多 8 题。参考置信度来自 66 组合成的开发回放。</p>
+      <p>第一轮独立验证用官方短请求，每款测一次，最多 6 题。共问 45 次，7 组判对，0 组判错，4 组证据不足。样本很少，不能代表完整 Codex 会话的表现。</p>
+      <h3>专项比对</h3><p>也可以在固定候选中比对 GPT-5.6 与 GPT-6 系列。按匿名样本估计回答的相似度和区分度，再选择下一题。候选权重只用于排序。</p>
+      <a class="text-link" href="#compare">试用型号识别${icon(ArrowRight, 16)}</a>
     </article>
     <article class="panel prose evidence">
       <h2>${icon(FileText, 21)}受控实验</h2>
@@ -1011,18 +1114,20 @@ const actions: Record<string, () => void> = {
     modal(
       '全库渐进识别',
       `<p>从全部 ${progressive.models.length} 款型号开始。每次按当前最难区分的候选，选出最值得问、且没问过的题。每题都要在同一型号下新开会话。</p>
-    <p>题库里有 ${catalog.length} 条题面。只有 ${Object.keys(progressive.probes).length} 道在每款型号下都有可比的重复样本，进入自动选题。某个型号没答过的题不会用来排除它。</p>
+    <p>题库里有 ${catalog.length} 条题面。我们选用其中 ${Object.keys(progressive.probes).length} 道共同题，每款型号都有可比的重复样本。某个型号没答过的题不会用来排除它。</p>
     <p>参考来自受控短请求，并未涵盖所有 Codex 上下文。前几题只给出暂时的排序。至少两题提供了区分信息、首选权重达到 80% 且领先第二名至少 35 个百分点，才给出正式判断。可以提前停下，或继续到第八题。没有有效回答时可跳过，不要改写或补造答案。</p>
-    <p>相对权重表示库内排序。参考置信度取自同轮次开发回放。遇到没有参考的答案、跳题或库外型号，应以未决处理。不同会话的提示和采样设置会影响结果。</p>`
+    <p>相对权重用于比较本轮候选。参考置信度取自同轮次开发回放。设置预期型号后，断言会单独检查参考置信度。例如已经识别出首选，但置信度低于设定门槛时，断言仍为未决。</p>
+    <p>跳过的题不改变候选权重。跳题或有回答无法计分时，整轮不显示参考置信度。遇到库外型号时请另做复核。</p>`
     ),
   'skip-current': () => {
-    if (method !== 'all') return;
-    const q = compare(method, replies).next;
-    if (!q) return;
-    replies[q.id] = '';
-    pendingText = '';
+    if (method === 'all') advance('');
+  },
+  'finish-comparison': finishComparison,
+  'review-more': () => {
+    continuing = true;
     comparePage();
-    if (!compare(method, replies).next) el('#result').scrollIntoView({ block: 'start' });
+    el<HTMLButtonElement>('[data-action="copy-current"]').focus({ preventScroll: true });
+    el('.active-question').scrollIntoView({ block: 'start' });
   },
   'continue-question': () => {
     el('.active-question').scrollIntoView({ block: 'start' });
@@ -1048,14 +1153,11 @@ const actions: Record<string, () => void> = {
       toast('请使用 Ctrl / ⌘ + V 或长按粘贴');
     }
   },
-  'reset-comparison': () => {
-    replies = {};
-    pendingText = '';
-    comparePage();
-  },
+  'reset-comparison': resetComparison,
   'submit-current': () => {
-    const q = compare(method, replies).next;
-    if (!q) return;
+    const v = compare(method, replies);
+    const q = v.next;
+    if (!q || phaseOf(v, finished, continuing) !== 'asking') return;
     if (!valid(q, pendingText)) {
       const err = el('#error');
       err.hidden = false;
@@ -1063,17 +1165,10 @@ const actions: Record<string, () => void> = {
       el('#current-answer').focus();
       return;
     }
-    replies[q.id] = pendingText.trim();
-    pendingText = '';
-    comparePage();
-    if ((method === 'all' || !compare(method, replies).next) && matchMedia('(max-width: 800px)').matches)
-      el('#result').scrollIntoView({ block: 'start' });
+    advance(pendingText.trim());
   },
-  'save-comparison': () =>
-    save(
-      { method, comparison: compare(method, replies), assertion: versionAssessment() },
-      'titralm-comparison'
-    ),
+  'copy-comparison': () => void copy(share(comparisonRecord())),
+  'save-comparison': () => save(comparisonRecord(), 'titralm-comparison'),
 };
 document.addEventListener('click', (e) => {
   if (!(e.target instanceof Element)) return;
@@ -1105,7 +1200,7 @@ document.addEventListener('click', (e) => {
     opened = history[Number(d.record)];
     modal(
       nameOf(opened),
-      `<p class="detail-time">${formatDate(opened.time)}</p>${resultBody(opened)}`,
+      `<p class="detail-time">${formatDate(opened.time)}</p>${'comparison' in opened ? versionBody(opened) : resultBody(opened)}`,
       reportButtons('old-')
     );
     return;
@@ -1132,6 +1227,8 @@ document.addEventListener('click', (e) => {
   }
   if (d.back) {
     const keys = compare(method, replies).used;
+    finished = false;
+    continuing = true;
     pendingText = replies[keys[Number(d.back)]];
     keys.slice(Number(d.back)).forEach((k) => delete replies[k]);
     comparePage();
@@ -1198,9 +1295,7 @@ document.addEventListener('change', (e) => {
   if (target.id === 'method') {
     method = target.value as Method;
     versionPolicy = { ...versionPolicy, expected: '' };
-    replies = {};
-    pendingText = '';
-    comparePage();
+    resetComparison();
   }
   if (target.dataset.filter) {
     filters[target.dataset.filter as 'kind' | 'source' | 'model'] = target.value;

@@ -14,12 +14,15 @@ import {
   SkipForward,
   type IconNode,
 } from 'lucide';
-import { type Comparison, formatModel } from './compare';
+import { type Comparison, type Phase, decisionLabel, formatModel } from './compare';
+import type { Assessment } from './confidence';
 import { maxSteps, totalQuestions, hint } from './progressive';
 import catalog from '../library/progressive.json';
 
 type Fields = {
   result: Comparison;
+  phase: Phase;
+  assertion: Assessment;
   options: string;
   flask: string;
   assessment: string;
@@ -36,9 +39,22 @@ function percent(v: number) {
   return (v * 100).toFixed(1) + '%';
 }
 
-export function fullView({ result: v, options, flask, assessment, confidence, edit, icon, safe }: Fields) {
+export function fullView({
+  result: v,
+  phase,
+  assertion,
+  options,
+  flask,
+  assessment,
+  confidence,
+  edit,
+  icon,
+  safe,
+}: Fields) {
   const steps = v.rounds ?? [];
-  const p = v.next;
+  const reviewing = phase === 'review';
+  const finished = phase === 'finished';
+  const p = phase === 'asking' ? v.next : undefined;
   const played = steps.length;
   const used = steps.filter((r) => r.used).length;
   const names = v.models;
@@ -46,7 +62,7 @@ export function fullView({ result: v, options, flask, assessment, confidence, ed
   const questionNo = p ? played + 1 : played;
   const position = Array.from(
     { length: maxSteps },
-    (_, i) => `<i class="${i < played ? 'done' : i === played ? 'current' : ''}"></i>`
+    (_, i) => `<i class="${i < played ? 'done' : p && i === played ? 'current' : ''}"></i>`
   ).join('');
   const previous = steps
     .map(
@@ -60,7 +76,7 @@ export function fullView({ result: v, options, flask, assessment, confidence, ed
   const now = p
     ? `<div class="active-question">
     <div class="label-row"><h3>第 ${questionNo} 题</h3>
-     <span class="option">${v.decision ? '已可结束，也可以继续' : played ? '根据之前的回答选题' : '所有型号等权开始'}</span></div>
+     <span class="option">${v.decision ? '可选复核题' : played ? '根据之前的回答选题' : '所有型号等权开始'}</span></div>
     <div class="round-rail" aria-hidden="true">${position}</div>
     <div class="prompt-box"><div class="prompt-text" id="global-prompt">${safe(p.prompt)}</div>
        <button type="button" class="copy" data-action="copy-current" aria-label="复制本题">${icon(Copy, 16)}<span>复制</span></button></div>
@@ -71,43 +87,64 @@ export function fullView({ result: v, options, flask, assessment, confidence, ed
     <div role="alert" id="error" hidden></div>
     <div class="actions"><button type="button" class="primary" data-action="submit-current">${icon(played ? ArrowRight : ScanLine, 19)}${played ? '提交并更新判断' : '开始识别'}</button>
        <button class="secondary" data-action="skip-current" type="button" title="跳过这道题，不更新模型权重">${icon(SkipForward, 16)}跳过</button></div></div>`
-    : `<div class="finished"><div class="signal-icon">${icon(BadgeCheck, 30)}</div><h3>本轮检测结束</h3><p>共 ${played} 题，${used} 题提供了区分信息。${v.decision ? '可以导出本轮判断。' : '没有足够的证据时，建议换另一组独立题复核。'}</p>
-      <button type="button" data-action="reset-comparison" class="secondary">${icon(RotateCcw, 17)}重新开始</button></div>`;
-  const titleResult = v.decision
-    ? title(v.decision)
-    : v.top
-      ? title(v.top)
-      : used
-        ? '暂时分不出来'
-        : '暂时无法判断';
+    : `<div class="round-rail" aria-hidden="true">${position}</div>
+      <div class="finished"><div class="signal-icon">${icon(v.decision ? BadgeCheck : Info, 30)}</div>
+      <h3>${reviewing ? '已有识别结果' : '本轮检测结束'}</h3>
+      <p>共 ${played} 题，${used} 题提供了区分信息。</p>
+      ${
+        reviewing
+          ? '<p>可以停在这里。继续答题可能改变判断。</p>'
+          : `<button type="button" data-action="reset-comparison" class="secondary">${icon(RotateCcw, 17)}重新开始</button>`
+      }
+      </div>`;
+  const titleResult =
+    v.decision || finished ? decisionLabel(v) : v.top ? title(v.top) : used ? '暂时分不出来' : '暂时无法判断';
   const hasMatch = !!v.top && !!used;
   const explanation =
-    played && !steps[played - 1].used
-      ? '本题没有可用特征，候选排序保持不变。'
-      : v.decision
-        ? '已达到判断门槛，可以结束。'
-        : !p
-          ? '没有一款达到判定门槛，请保留为未决。'
+    v.decision && assertion.expected && assertion.verdict === 'inconclusive'
+      ? assertion.confidence === null
+        ? '缺少同条件的参考数据，断言仍为未决。'
+        : `参考置信度未达到 ${assertion.min}%，断言仍为未决。`
+      : finished
+        ? v.decision
+          ? '本轮已结束，可复制摘要或导出结果。'
           : v.top
-            ? '这只是当前首选，再答一题可以继续区分。'
-            : '有多个型号答得相近，请继续下一题。';
+            ? '目前最像 ' + title(v.top) + '，但证据不足。'
+            : '有效信息不足或多款型号表现相近。'
+        : played && !steps[played - 1].used
+          ? '本题没有可用特征，候选排序保持不变。'
+          : v.decision
+            ? '本轮首选已领先，可以结束。'
+            : v.top
+              ? '这只是当前首选，再答一题可以继续区分。'
+              : '有多个型号答得相近，请继续下一题。';
   const rankRows = order.map(
     ([m, x]) => `<div class="rank"><span>${title(m)}</span>
     <meter aria-label="${title(m)} 相对权重" max="1" min="0" value="${x}"></meter><b>${percent(x)}</b></div>`
   );
   const result = played
     ? `<div class="global-result">
-      <div class="reading">${v.decision ? '识别结果' : hasMatch ? '目前最像' : '还需更多信息'}</div>
+      <div class="reading">${finished || v.decision ? '识别结果' : hasMatch ? '目前最像' : '还需更多信息'}</div>
       <h3>${titleResult}</h3>${confidence}
       <p>${explanation}</p>
-      ${p ? `<button class="mobile-next primary" data-action="continue-question">继续第 ${questionNo} 题 ${icon(ArrowRight, 15)}</button>` : ''}
+      ${
+        reviewing
+          ? `<div class="report-actions decision-actions">
+        <button type="button" class="primary" data-action="finish-comparison">${icon(Check, 16)}结束本轮</button>
+        <button type="button" class="secondary" data-action="review-more">继续复核 ${icon(ArrowRight, 15)}</button></div>`
+          : p
+            ? `<button class="mobile-next primary" data-action="continue-question">继续第 ${questionNo} 题 ${icon(ArrowRight, 15)}</button>`
+            : ''
+      }
       <div class="ranking">
       <div class="ranking-label">候选排序 <small>按相对权重排序</small></div>
       ${used ? rankRows.slice(0, 3).join('') : ''}
       <details class="more-ranks"><summary>查看全部 ${names.length} 款${icon(ChevronDown, 14)}</summary>
         ${used ? rankRows.slice(3).join('') : rankRows.join('')}</details></div>
       ${assessment}
-      <div class="report-actions"><button class="secondary" data-action="save-comparison">${icon(Download, 16)}导出本轮结果</button></div>
+      <div class="report-actions">
+      ${p ? `<button class="secondary" data-action="finish-comparison">${v.decision ? '结束本轮' : '以未决结束'}</button>` : `<button class="secondary" data-action="copy-comparison">${icon(Copy, 16)}复制摘要</button>`}
+      <button class="secondary" data-action="save-comparison">${icon(Download, 16)}导出结果</button></div>
       </div>`
     : `<div class="waiting">${flask}<h3>等待第一份回答</h3><p>每答一题都会更新排序，<br>选出下一道更有用的问题。</p></div>`;
   return `<div class="page-title"><div><h1>型号识别</h1>
@@ -126,7 +163,7 @@ export function fullView({ result: v, options, flask, assessment, confidence, ed
       ${played ? `<details class="path"><summary>${icon(Check, 15)}已记录 ${played} 题 · 可返回修改 ${icon(ChevronDown, 15)}</summary>${previous}</details>` : ''}
      </section>
      <section class="panel result global-side" id="result" aria-live="polite" tabindex="-1">
-       <div class="result-head"><h2>${icon(Activity, 20)}当前判断</h2><button class="quiet" data-action="about-all">${names.length} 款候选 · 最多 ${maxSteps} 题</button></div>
+       <div class="result-head"><h2>${icon(Activity, 20)}${finished ? '本轮结果' : '当前判断'}</h2><button class="quiet" data-action="about-all">${names.length} 款候选 · ${finished ? '已记录 ' + played : '最多 ' + maxSteps} 题</button></div>
        ${result}${edit}
        <div class="boundary">${icon(Info, 16)}<span>只能比对已收录的型号，库外模型可能被误认。</span></div>
      </section>

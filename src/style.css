@@ -1162,6 +1162,11 @@ body:has(dialog[open]) {
 }
 .record-type svg {
   color: var(--focus);
+  flex: none;
+}
+.badge.version-label {
+  color: var(--active);
+  background: var(--soft);
 }
 .catalog {
   overflow: hidden;
@@ -2666,6 +2671,14 @@ dd.empty {
 }
 .global-result .report-actions {
   margin-top: 12px;
+}
+.global-result .decision-actions button {
+  min-height: 42px;
+  font-size: 14px;
+}
+.global-result button,
+.compared .report-actions button {
+  padding-inline: 10px;
 }
 .global-result .confidence-bar {
   margin-bottom: 4px;

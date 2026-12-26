@@ -39,6 +39,20 @@ export type Comparison = {
   strengths?: Scores;
 };
 export type Inputs = Record<string, string>;
+export type Phase = 'asking' | 'review' | 'finished';
+
+// Pause before revealing an optional question. Opening it is a separate
+// action so a user can stop as soon as the published rule is satisfied.
+export function phaseOf(v: Comparison, done: boolean, continuing: boolean): Phase {
+  if (done || !v.next) return 'finished';
+  return v.decision && !continuing ? 'review' : 'asking';
+}
+
+export function decisionLabel(v: Comparison) {
+  if (!v.decision) return '暂时无法判断';
+  return v.decision === 'other' ? '不像 GPT-6.3 Astra' : formatModel(v.decision);
+}
+
 const sum = (v: number[]) => v.reduce((s, x) => s + x, 0);
 const mean = (v: number[]) => sum(v) / v.length;
 const entropy = (p: Scores) =>

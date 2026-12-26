@@ -279,3 +279,52 @@ test('skipping or unrecognized text gives no evidence and never removes a model'
   assert.ok(s.next);
   assert.notEqual(s.next.id, 'time-09');
 });
+
+test('an interim favorite cannot pass an assertion or inherit final confidence', () => {
+  const v = C.compare('all', { 'time-09': '07:42' });
+  const p = { expected: v.top, min: null };
+  assert.equal(C.phaseOf(v, false, false), 'asking');
+  assert.equal(C.phaseOf(v, true, false), 'finished');
+  assert.equal(C.decisionLabel(v), '暂时无法判断');
+  const interim = score.assessComparison('all', v, p, false);
+  const closed = score.assessComparison('all', v, p, true);
+  assert.ok(interim.confidence !== null);
+  assert.equal(interim.verdict, 'inconclusive');
+  assert.equal(closed.verdict, 'inconclusive');
+  assert.equal(closed.observed, null);
+  assert.equal(closed.confidence, null);
+});
+
+test('a decisive round pauses before the next prompt and keeps assertions separate', async () => {
+  const db = await data('progressive');
+  let tested = 0;
+  for (const name of db.models) {
+    const answers = {};
+    let v = C.compare('all', answers);
+    while (v.next && !v.decision) {
+      const k = v.next.id;
+      answers[k] = db.reference[k][name][0];
+      v = C.compare('all', answers);
+    }
+    if (!v.next) {
+      assert.equal(C.phaseOf(v, false, true), 'finished');
+      continue;
+    }
+    tested++;
+    assert.equal(C.phaseOf(v, false, false), 'review');
+    assert.equal(C.phaseOf(v, false, true), 'asking');
+    assert.equal(C.phaseOf(v, true, true), 'finished');
+    const p = { expected: v.decision, min: 100 };
+    assert.equal(score.assessComparison('all', v, p, true).verdict, 'inconclusive');
+    assert.equal(score.assessComparison('all', v, { ...p, min: null }, true).verdict, 'pass');
+    assert.equal(
+      score.assessComparison('all', v, { expected: db.models.find((x) => x !== v.decision), min: null }, true)
+        .verdict,
+      'fail'
+    );
+    const omitted = { ...v, rounds: v.rounds.map((r, i) => (i === 0 ? { ...r, used: false } : r)) };
+    assert.equal(score.assessComparison('all', omitted, p, true).confidence, null);
+  }
+  assert.ok(tested > 0);
+  assert.equal(C.decisionLabel({ decision: 'other' }), '不像 GPT-6.3 Astra');
+});
