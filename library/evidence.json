@@ -48,16 +48,24 @@
     "correct": 13
   },
   "recheck|gpt-6.2-astra": {
-    "n": 10,
-    "correct": 8
+    "n": 21,
+    "correct": 16
   },
   "recheck|gpt-6.2-sol": {
-    "n": 10,
-    "correct": 10
+    "n": 20,
+    "correct": 20
   },
   "recheck|gpt-6.3-astra": {
-    "n": 9,
-    "correct": 8
+    "n": 16,
+    "correct": 15
+  },
+  "screen|gpt-6.3-astra": {
+    "n": 4,
+    "correct": 4
+  },
+  "screen|other": {
+    "n": 26,
+    "correct": 26
   },
   "time|hit": {
     "n": 98,
@@ -68,16 +76,16 @@
     "correct": 79
   },
   "trio|gpt-6.2-astra": {
-    "n": 26,
-    "correct": 20
+    "n": 39,
+    "correct": 30
   },
   "trio|gpt-6.2-sol": {
-    "n": 24,
-    "correct": 20
+    "n": 34,
+    "correct": 30
   },
   "trio|gpt-6.3-astra": {
-    "n": 10,
-    "correct": 10
+    "n": 17,
+    "correct": 17
   },
   "verify|gpt-6.3-astra": {
     "n": 10,
@@ -92,11 +100,11 @@
     "correct": 1
   },
   "wide|gpt-6.2-sol": {
-    "n": 4,
-    "correct": 3
+    "n": 9,
+    "correct": 8
   },
   "wide|gpt-6.3-astra": {
-    "n": 4,
-    "correct": 4
+    "n": 8,
+    "correct": 8
   }
 }

@@ -67,6 +67,8 @@ import wide from '../library/wide.json';
 import trio from '../library/trio.json';
 import legacy from '../library/pattern56.json';
 import firstPosition from '../library/position56.json';
+import progressive from '../library/progressive.json';
+import { fullView } from './full-view';
 
 type Page = 'check' | 'library' | 'history' | 'method' | 'compare';
 type Icon = IconNode;
@@ -96,7 +98,7 @@ const main = el('#main');
 const dialog = el<HTMLDialogElement>('#modal');
 const flask = el<HTMLTemplateElement>('#flask-art').innerHTML;
 const nav: [Page, string, Icon][] = [
-  ['check', 'Luna 检测', PanelTop],
+  ['check', 'Luna快测', PanelTop],
   ['compare', '型号识别', ScanLine],
   ['library', '指纹库', Database],
   ['history', '记录', History],
@@ -319,11 +321,14 @@ function confidenceLine(x: Assessment) {
 
 function metrics(x: Assessment, extra = '') {
   const sample = x.sample;
-  const explanation = sample
-    ? `过去给出相同判断的 ${sample.n} 个样本中，${sample.correct} 个与已知结果一致。上面显示的是这个比例的保守估计（Wilson 95% 下界），它不能代表本次模型身份的概率。`
-    : x.observed
-      ? '这个组合还没有足够的对照记录，因此不显示百分比。'
-      : '暂时没有明确结论，不估算百分比。';
+  const explanation =
+    sample && x.reference?.startsWith('progressive|')
+      ? `在开发回放中，同一轮、相同判断阶段的 ${sample.n} 组里，首选正确 ${sample.correct} 组。百分比为这个比例的 Wilson 95% 下界。回放由不同短题的样本组合而成，并非单个账号的识别概率。`
+      : sample
+        ? `过去给出相同判断的 ${sample.n} 个样本中，${sample.correct} 个与已知结果一致。上面显示的是这个比例的保守估计（Wilson 95% 下界），它不能代表本次模型身份的概率。`
+        : x.observed
+          ? '这个组合还没有足够的对照记录，因此不显示百分比。'
+          : '暂时没有明确结论，不估算百分比。';
   return `<details class="diagnostic">
     <summary><span>为什么这样判断？</span>${x.expected ? `<b class="assert-tag ${x.verdict}">断言${labels[x.verdict]}</b>` : ''}${icon(ChevronDown, 16)}</summary>
     <div class="diag-content">${extra}
@@ -385,7 +390,16 @@ function applyPolicy() {
   toast('已应用断言条件');
 }
 function versionAssessment() {
-  const choice = compare(method, replies).decision;
+  const v = compare(method, replies);
+  const choice = v.decision;
+  if (method === 'all') {
+    const active = v.rounds ?? [];
+    const group =
+      v.top && active.length && active.every((x) => x.used)
+        ? 'progressive|' + active.length + (choice ? '-strong' : '-early')
+        : null;
+    return assertDecision(versionPolicy, choice ?? null, group);
+  }
   return assertDecision(versionPolicy, choice || null, choice ? method + '|' + choice : null);
 }
 function crossFields() {
@@ -804,7 +818,7 @@ function detail(id: string) {
   );
 }
 
-let method: Method = 'trio';
+let method: Method = 'all';
 let replies: Inputs = {};
 let pendingText = '';
 function comparePage() {
@@ -813,6 +827,21 @@ function comparePage() {
   const order = (Object.keys(methods) as Method[])
     .map((k) => `<option value="${k}" ${method === k ? 'selected' : ''}>${methods[k]}</option>`)
     .join('');
+  if (method === 'all') {
+    const evaluation = versionAssessment();
+    main.innerHTML = fullView({
+      result: v,
+      options: order,
+      flask,
+      icon,
+      safe,
+      edit: policyButton(versionPolicy),
+      confidence: confidenceLine(evaluation),
+      assessment: metrics(evaluation),
+    });
+    if (p) el<HTMLTextAreaElement>('#current-answer').value = pendingText;
+    return;
+  }
   const first = `<div class="page-title"><div><h1>型号识别</h1>
     <p>选择你想比较的型号，每道题都在同一账号下新开会话。</p></div></div>`;
   const before = v.used
@@ -869,7 +898,7 @@ function methodPage() {
    <p>默认预期不像 Luna，最低参考置信度 80%。达到门槛且符合预期为通过，不符合为不通过，证据不足或缺少校准为未决。可修改预期和门槛。扩展项不增加置信度。版本比对需自行指定预期型号。</p><h3>什么时候需要进一步复核</h3>
       <p>如果多个型号在同一账号下都出现异常特征，可固定一个型号，分别新开三次会话发送 ModelTrace 的整数题，再在本地检测。结果依然只是行为证据。不要自动停用账号。</p>
       <p><a class="text-link" href="https://github.com/xqy2006/ModelTrace" target="_blank" rel="noopener noreferrer">了解 ModelTrace ${icon(ArrowUpRight, 15)}</a></p>
-      <h3>版本比对</h3><p>指纹库还支持在固定候选中比对 GPT-5.6 与 GPT-6 系列。根据已收集的匿名样本估计回答的相似度和区分度，再选择下一题。展示的是排序权重，没有经过概率校准。</p>
+      <h3>全库渐进识别</h3><p>从全部 11 款型号开始。第 1 题后会根据候选的区别选择下一题，最多 8 题。试验用 66 组不同问题的样本拼成交叉回放，用于比较选题方法，不能代替真实会话验证。</p><h3>专项比对</h3><p>指纹库还支持在固定候选中比对 GPT-5.6 与 GPT-6 系列。根据已收集的匿名样本估计回答的相似度和区分度，再选择下一题。展示的是排序权重，没有经过概率校准。</p>
       <a class="text-link" href="#compare">试用版本比对${icon(ArrowRight, 16)}</a>
     </article>
     <article class="panel prose evidence">
@@ -879,7 +908,7 @@ function methodPage() {
       <table><thead><tr><th>实际型号</th><th>命中 / 尝试</th></tr></thead><tbody>
       <tr><td>5.6 Luna</td><td>58 / 61</td></tr><tr><td>6 Luna</td><td>8 / 12</td></tr><tr><td>其他 9 款</td><td>0 / 57</td></tr></tbody></table>
       <p>包括为验证选题另加的 32 次目标样本。不同型号样本不均，57 次未观察到误报仍不足以保证零误报。</p>
-      <h3>三款时间题交叉检测</h3>
+      <h3>另一个时段的 CLI 复验</h3><p>客户端固定为 6.1 Terra。把请求实际送至 5.6 Luna 时，水果题检出 8/10，时间题检出 6/10。同时要求两题命中只检出 4/10。10 个正常对照均未误报。这组数据单独统计。</p><h3>三款时间题交叉检测</h3>
       <table><thead><tr><th>实验条件</th><th>强信号 / 组数</th></tr></thead>
       <tbody><tr><td>正常分配</td><td>0 / 24</td></tr><tr><td>统一替换</td><td>23 / 24</td></tr></tbody></table>
       <p>每组含 6.2 Sol、6.1 Terra、6.3 Astra。16 组使用 app-server，8 组使用 CLI，对照与替换各 24 组。重复观测可能存在相关性。</p>
@@ -969,12 +998,38 @@ const actions: Record<string, () => void> = {
   },
   'bank-export': () =>
     save(
-      { catalog, distributions: bank, reference: { wide, trio, legacy, firstPosition }, evidence, rules },
+      {
+        catalog,
+        distributions: bank,
+        reference: { wide, trio, legacy, firstPosition, progressive },
+        evidence,
+        rules,
+      },
       'titralm-public-bank'
     ),
+  'about-all': () =>
+    modal(
+      '全库渐进识别',
+      `<p>从全部 ${progressive.models.length} 款型号开始。每次按当前最难区分的候选，选出最值得问、且没问过的题。每题都要在同一型号下新开会话。</p>
+    <p>题库里有 ${catalog.length} 条题面。只有 ${Object.keys(progressive.probes).length} 道在每款型号下都有可比的重复样本，进入自动选题。某个型号没答过的题不会用来排除它。</p>
+    <p>参考来自受控短请求，并未涵盖所有 Codex 上下文。前几题只给出暂时的排序。至少两题提供了区分信息、首选权重达到 80% 且领先第二名至少 35 个百分点，才给出正式判断。可以提前停下，或继续到第八题。没有有效回答时可跳过，不要改写或补造答案。</p>
+    <p>相对权重表示库内排序。参考置信度取自同轮次开发回放。遇到没有参考的答案、跳题或库外型号，应以未决处理。不同会话的提示和采样设置会影响结果。</p>`
+    ),
+  'skip-current': () => {
+    if (method !== 'all') return;
+    const q = compare(method, replies).next;
+    if (!q) return;
+    replies[q.id] = '';
+    pendingText = '';
+    comparePage();
+    if (!compare(method, replies).next) el('#result').scrollIntoView({ block: 'start' });
+  },
+  'continue-question': () => {
+    el('.active-question').scrollIntoView({ block: 'start' });
+  },
   'copy-current': () => {
     const q = compare(method, replies).next;
-    if (q) void copy(q.prompt);
+    if (q) void copy(q.prompt, el('[data-action="copy-current"]'));
   },
   'paste-current': async () => {
     const field = el<HTMLTextAreaElement>('#current-answer');
@@ -1011,7 +1066,7 @@ const actions: Record<string, () => void> = {
     replies[q.id] = pendingText.trim();
     pendingText = '';
     comparePage();
-    if (!compare(method, replies).next && matchMedia('(max-width: 800px)').matches)
+    if ((method === 'all' || !compare(method, replies).next) && matchMedia('(max-width: 800px)').matches)
       el('#result').scrollIntoView({ block: 'start' });
   },
   'save-comparison': () =>
@@ -1080,6 +1135,7 @@ document.addEventListener('click', (e) => {
     pendingText = replies[keys[Number(d.back)]];
     keys.slice(Number(d.back)).forEach((k) => delete replies[k]);
     comparePage();
+    if (method === 'all') el('.active-question').scrollIntoView({ block: 'start' });
     return;
   }
   if (d.page) {

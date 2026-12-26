@@ -77,8 +77,8 @@ test('follow-up preserves disagreement and avoids exporting input', () => {
   assert.equal(D.looksSensitive('API_KEY=not_a_real_credential'), true);
   assert.equal(D.issue(D.empty('single')) !== null, true);
 });
-test('all six procedures select a real prompt and stop within three', () => {
-  for (const m of Object.keys(C.methods)) {
+test('the six specialized procedures select a real prompt and stop within three', () => {
+  for (const m of Object.keys(C.methods).filter((k) => k !== 'all')) {
     let params = {};
     for (let n = 0; n < 4; n++) {
       const r = C.compare(m, params);
@@ -235,4 +235,47 @@ test('optional models participate in screening without borrowing unvalidated con
   s.inputs = ['', '', '', '14:37', '14:37', '14:37'];
   assert.equal(D.evaluate(s).status, 'miss');
   assert.equal(score.assess(s, D.evaluate(s), p).verdict, 'inconclusive');
+});
+test('full-library progressive mode starts with every published model and can change the second question', async () => {
+  const catalog = await data('catalog');
+  const all = [...new Set(catalog.flatMap((x) => x.models))].sort();
+  const db = await data('progressive');
+  const first = C.compare('all', {});
+  assert.deepEqual(first.models, all);
+  assert.equal(first.models.length, 11);
+  assert.equal(first.next.id, 'time-09');
+  assert.deepEqual(first.used, []);
+  const a = C.compare('all', { 'time-09': '07:42' });
+  const b = C.compare('all', { 'time-09': '14:37' });
+  assert.notEqual(a.next.id, b.next.id);
+  assert.equal(a.decision, undefined);
+  assert.equal(a.top, 'gpt-5.6-luna');
+  for (const name of all) {
+    const answers = {};
+    for (let step = 0; step < 8; step++) {
+      const current = C.compare('all', answers);
+      assert.ok(current.next);
+      const key = current.next.id;
+      assert.ok(!Object.hasOwn(answers, key));
+      const sample = db.reference[key][name][0];
+      assert.ok(C.valid(current.next, sample));
+      answers[key] = sample;
+      const next = C.compare('all', answers);
+      assert.equal(next.used.length, step + 1);
+      assert.equal(next.rounds.length, step + 1);
+      assert.equal(Object.keys(next.strengths).length, 11);
+      assert.ok(Math.abs(Object.values(next.strengths).reduce((x, y) => x + y, 0) - 1) < 1e-9);
+      if (next.decision) assert.equal(next.decision, next.top);
+    }
+    assert.equal(C.compare('all', answers).next, undefined);
+  }
+});
+test('skipping or unrecognized text gives no evidence and never removes a model', () => {
+  const s = C.compare('all', { 'time-09': '' });
+  assert.ok(!s.decision && !s.top);
+  assert.equal(s.rounds[0].used, false);
+  assert.ok(C.compare('all', { 'time-09': '24:99' }).rounds.every((v) => !v.used));
+  assert.equal(Object.keys(s.strengths).length, 11);
+  assert.ok(s.next);
+  assert.notEqual(s.next.id, 'time-09');
 });

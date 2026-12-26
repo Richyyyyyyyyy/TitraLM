@@ -2,9 +2,11 @@ import wide from '../library/wide.json';
 import trio from '../library/trio.json';
 import legacy from '../library/pattern56.json';
 import rules from '../library/rules.json';
+import { identifyAll, canonical, type Round } from './progressive';
 
-export type Method = 'verify' | 'screen' | 'trio' | 'recheck' | 'wide' | 'legacy';
+export type Method = 'all' | 'verify' | 'screen' | 'trio' | 'recheck' | 'wide' | 'legacy';
 export const methods: Record<Method, string> = {
+  all: '全库渐进识别 · 11 款',
   verify: '6.3 Astra 专项',
   screen: '6.3 Astra 单问',
   trio: '6.2 与 6.3 三款比对',
@@ -13,7 +15,7 @@ export const methods: Record<Method, string> = {
   legacy: 'GPT-5.6 三款比对',
 };
 type Scores = Record<string, number>;
-type Probe = { id: string; prompt: string; length: number; alphabet?: string; kind?: string };
+export type Probe = { id: string; prompt: string; length: number; alphabet?: string; kind?: string };
 type Lookup = {
   models: string[];
   probes: Record<string, Probe>;
@@ -28,6 +30,7 @@ type Lookup = {
 type Tree = string | { if: string; yes: Tree; no: Tree };
 type Table = { tree: Tree; cost: number; frequencies: [string, string, Scores][] };
 export type Comparison = {
+  rounds?: Round[];
   next?: Probe;
   top?: string;
   decision?: string;
@@ -99,6 +102,7 @@ function vote(x: string, examples: string[]) {
   return 0.25 * v[0] + 0.4 * mean(v.slice(0, 3)) + 0.35 * mean(v);
 }
 export function valid(q: Probe, x: string) {
+  if (q.kind === 'short-text') return canonical(q.id, x) !== null;
   const text = x.trim();
   if (q.kind === 'numbers') {
     const n = text.match(/\d+/g) ?? [];
@@ -339,6 +343,7 @@ function recheck(a: Inputs): Comparison {
 }
 
 export function compare(k: Method, a: Inputs): Comparison {
+  if (k === 'all') return identifyAll(a, similarity);
   if (k === 'verify' || k === 'screen') return verify(a, k === 'screen');
   if (k === 'recheck') return recheck(a);
   if (k === 'legacy') return compareLegacy(a);

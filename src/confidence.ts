@@ -1,8 +1,12 @@
 import evidence from '../library/evidence.json';
+import progressive from '../library/progressive.json';
 import { core, type State, type Outcome } from './detector';
 
 type Count = { n: number; correct: number };
-const counts: Record<string, Count> = evidence;
+const counts: Record<string, Count> = {
+  ...evidence,
+  ...Object.fromEntries(Object.entries(progressive.evidence).map(([k, v]) => ['progressive|' + k, v])),
+};
 export type Verdict = 'pass' | 'fail' | 'inconclusive';
 export type Policy = { expected: string; min: number | null };
 export interface Assessment {

@@ -150,10 +150,13 @@
     "aliases": [
       "four-18"
     ],
-    "count": 240,
+    "count": 328,
     "id": "04d396197d74",
     "kind": "string",
     "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6-sol",
@@ -2357,10 +2360,13 @@
     "aliases": [
       "g6-float"
     ],
-    "count": 388,
+    "count": 551,
     "id": "43ec3134711b",
     "kind": "string",
     "models": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6-sol",
@@ -4616,7 +4622,7 @@
       "codex-time",
       "lex-44"
     ],
-    "count": 941,
+    "count": 1123,
     "id": "8cdcd71253c9",
     "kind": "time",
     "models": [
@@ -5283,7 +5289,7 @@
     "aliases": [
       "hex-12"
     ],
-    "count": 287,
+    "count": 378,
     "id": "a60a0491c523",
     "kind": "string",
     "models": [
@@ -6807,11 +6813,13 @@
     "aliases": [
       "hx-tiny"
     ],
-    "count": 322,
+    "count": 415,
     "id": "d90822f4b557",
     "kind": "string",
     "models": [
       "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6-sol",
@@ -7790,7 +7798,7 @@
     "aliases": [
       "codex-lang1"
     ],
-    "count": 136,
+    "count": 156,
     "id": "f5fe7d86d129",
     "kind": "fruit",
     "models": [
