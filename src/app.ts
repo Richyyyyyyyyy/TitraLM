@@ -1000,7 +1000,7 @@ function methodPage() {
       <p>如果多个型号在同一账号下都出现异常特征，可固定一个型号，分别新开三次会话发送 ModelTrace 的整数题，再在本地检测。结果依然只是行为证据。不要自动停用账号。</p>
       <p><a class="text-link" href="https://github.com/xqy2006/ModelTrace" target="_blank" rel="noopener noreferrer">了解 ModelTrace ${icon(ArrowUpRight, 15)}</a></p>
       <h3>全库渐进识别</h3><p>从全部 11 款型号开始，按每次回答选下一题。出现明确判断时自动暂停，可以结束或继续复核，最多 8 题。参考置信度来自 66 组合成的开发回放。</p>
-      <p>第一轮独立验证用官方短请求，每款测一次，最多 6 题。共问 45 次，7 组判对，0 组判错，4 组证据不足。样本很少，不能代表完整 Codex 会话的表现。</p>
+      <p>两轮独立验证用官方短请求，每款测两次，每组最多 6 题。22 组中判对 14 组、判错 0 组、未决 8 组，平均问 4.41 题。样本很少，不能代表完整 Codex 会话的表现。</p>
       <h3>专项比对</h3><p>也可以在固定候选中比对 GPT-5.6 与 GPT-6 系列。按匿名样本估计回答的相似度和区分度，再选择下一题。候选权重只用于排序。</p>
       <a class="text-link" href="#compare">试用型号识别${icon(ArrowRight, 16)}</a>
     </article>
