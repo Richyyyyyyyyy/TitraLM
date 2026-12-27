@@ -17,6 +17,7 @@ async function load(module) {
   );
 }
 const data = async (name) => JSON.parse(await readFile('library/' + name + '.json', 'utf8'));
+const native = await load('codex');
 const D = await load('detector'),
   C = await load('compare'),
   A = await load('auxiliary');
@@ -78,7 +79,7 @@ test('follow-up preserves disagreement and avoids exporting input', () => {
   assert.equal(D.issue(D.empty('single')) !== null, true);
 });
 test('the six specialized procedures select a real prompt and stop within three', () => {
-  for (const m of Object.keys(C.methods).filter((k) => k !== 'all')) {
+  for (const m of Object.keys(C.methods).filter((k) => !C.isGlobal(k))) {
     let params = {};
     for (let n = 0; n < 4; n++) {
       const r = C.compare(m, params);
@@ -327,4 +328,123 @@ test('a decisive round pauses before the next prompt and keeps assertions separa
   }
   assert.ok(tested > 0);
   assert.equal(C.decisionLabel({ decision: 'other' }), '不像 GPT-6.3 Astra');
+});
+
+test('Codex reference uses only complete repeated samples, with an independent validation denominator', async () => {
+  const src = await data('codex'),
+    regular = await data('progressive');
+  const { models, probes, reference, utilities } = src.codex;
+  assert.deepEqual(models, regular.models);
+  assert.equal(Object.keys(probes).length, 17);
+  assert.equal(Object.keys(src.shortUtilities).length, 13);
+  assert.ok(!Object.hasOwn(probes, 'hex-12'));
+  let observations = 0;
+  for (const [q, p] of Object.entries(probes)) {
+    assert.equal(p.id, q);
+    assert.deepEqual(Object.keys(reference[q]).sort(), models);
+    assert.equal(utilities[q].length, (models.length * (models.length - 1)) / 2);
+    assert.ok(utilities[q].every((x) => Number.isFinite(x) && x >= 0));
+    for (const samples of Object.values(reference[q])) {
+      assert.ok(samples.length >= 2 && samples.length <= 4);
+      for (const sample of samples) {
+        assert.equal(native.parseCodex(q, sample), sample);
+        assert.equal(C.valid(p, sample), true);
+        observations++;
+      }
+    }
+  }
+  assert.equal(observations, 738);
+  for (const method of ['codex-13', 'codex-17']) {
+    const detail = src.statistics[method].balanced;
+    const groups = Object.entries(src.evidence)
+      .filter(([k]) => k.startsWith(method + '|'))
+      .map(([, v]) => v);
+    assert.equal(
+      groups.reduce((t, r) => t + r.n, 0),
+      detail.correct + detail.wrong
+    );
+    assert.equal(detail.n, 22);
+    assert.equal(
+      groups.reduce((t, r) => t + r.correct, 0),
+      detail.correct
+    );
+  }
+  assert.doesNotMatch(
+    JSON.stringify(src),
+    /(?:https?:\/\/|session_id|request_id|response_id|api_key|account_id|authorization|private key|\.env\b)/i
+  );
+});
+
+test('Codex multiline probes preserve structure and reject pasted commentary', () => {
+  const x = 'Apple\r\n123456\r\nOstara';
+  assert.equal(native.parseCodex('lang1', x), 'apple\n123456\nostara');
+  for (const s of [
+    x + '\nextra',
+    x.replace('123456', '12345'),
+    x.replace('123456', '１２３４５６'),
+    x.replace('Apple', 'Apple\n'),
+  ])
+    assert.equal(native.parseCodex('lang1', s), null);
+  assert.equal(native.parseCodex('grid', 'abcdef012345\n'.repeat(3)), null);
+  assert.equal(native.parseCodex('codes', '123456\n'.repeat(4)), '123456\n'.repeat(4).trim());
+  assert.equal(native.parseCodex('mix', '24:59\n101010101010\nabcdef012345\n123456789012\nOstara'), null);
+  assert.equal(native.parseCodex('time-05', '17:69'), null);
+  assert.equal(native.parseCodex('other', 'ok'), null);
+});
+
+test('both Codex profiles can revise an early favorite and stop or abstain with all labels retained', async () => {
+  const src = await data('codex');
+  for (const k of ['codex-13', 'codex-17']) {
+    const answers = {};
+    for (let i = 0; i < 8; i++) {
+      const next = C.compare(k, answers);
+      assert.ok(next.next);
+      assert.equal(next.top, undefined);
+      assert.equal(next.decision, undefined);
+      assert.ok(!Object.hasOwn(answers, next.next.id));
+      answers[next.next.id] = '';
+    }
+    assert.equal(C.compare(k, answers).next, undefined);
+    for (const m of src.codex.models) {
+      const entries = {};
+      for (let i = 0; i < 8; i++) {
+        const v = C.compare(k, entries);
+        assert.deepEqual(v.models, src.codex.models);
+        assert.equal(v.used.length, i);
+        assert.ok(Math.abs(Object.values(v.strengths).reduce((a, b) => a + b, 0) - 1) < 1e-10);
+        const key = v.next.id;
+        if (k === 'codex-13') assert.ok(Object.hasOwn(src.shortUtilities, key));
+        entries[key] = src.codex.reference[key][m][0];
+        const d = C.compare(k, entries);
+        if (d.decision) {
+          assert.equal(d.top, d.decision);
+          assert.ok(d.rounds.filter((r) => r.used).length >= (k === 'codex-17' ? 3 : 2));
+          assert.ok(d.rounds.at(-1).peak >= 0.8);
+          assert.ok(d.rounds.at(-1).gap >= 0.35);
+        }
+      }
+    }
+  }
+  assert.equal(C.decisionLabel({ decision: 'gpt-6-astra' }, 'gpt-6.1-sol'), '两版判断不一致');
+});
+
+test('Codex assertions do not borrow reference data from the general mode or a skipped path', async () => {
+  const p = { expected: 'gpt-6.1-terra', min: 80 };
+  const src = await data('codex');
+  const a = {};
+  let d = C.compare('codex-17', a);
+  while (d.next && !d.decision) {
+    const key = d.next.id;
+    a[key] = src.codex.reference[key][p.expected][0];
+    d = C.compare('codex-17', a);
+  }
+  assert.equal(d.decision, p.expected);
+  const r = score.assessComparison('codex-17', d, p, true);
+  assert.equal(r.reference, 'codex-17|gpt-6.1-terra');
+  assert.equal(r.verdict, 'inconclusive');
+  assert.equal(score.assessComparison('codex-17', d, { ...p, min: null }, true).verdict, 'pass');
+  for (const replacement of [{ used: false }, { decisive: true }]) {
+    const x = { ...d, rounds: d.rounds.map((v, i) => (!i ? { ...v, ...replacement } : v)) };
+    assert.equal(score.assessComparison('codex-17', x, p, true).confidence, null);
+  }
 });

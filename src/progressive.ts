@@ -9,13 +9,13 @@ export type Round = {
   gap: number;
   decisive: boolean;
 };
-type Matches = Record<string, number>;
-type Matrix = Record<string, Record<string, string[]>>;
-type Utilities = Record<string, Matches>;
-type Kernel = (a: string, b: string) => number;
+export type Matches = Record<string, number>;
+export type Matrix = Record<string, Record<string, string[]>>;
+export type Utilities = Record<string, Matches>;
+export type Kernel = (a: string, b: string) => number;
 
 const catalog: Record<string, Omit<Probe, 'length'> & { length?: number }> = source.probes;
-const kinds: Record<string, string> = source.kinds;
+export const kinds: Record<string, string> = source.kinds;
 const reference: Matrix = source.reference;
 const utility: Utilities = source.utilities;
 const limits = source.limits;
@@ -53,27 +53,27 @@ export function hint(p: Probe) {
 }
 
 const add = (s: number, x: number) => s + x;
-function make(fn: (m: string) => number): Matches {
+export function make(fn: (m: string) => number): Matches {
   return Object.fromEntries(globalModels.map((m) => [m, fn(m)]));
 }
-function normalize(scores: Matches) {
+export function normalize(scores: Matches) {
   const best = Math.max(...Object.values(scores));
   const exp = make((m) => Math.exp(scores[m] - best));
   const total = Object.values(exp).reduce(add, 0);
   return make((m) => exp[m] / total);
 }
 
-function choose(weights: Matches, used: string[]) {
+function choose(weights: Matches, used: string[], utilities: Utilities) {
   const timeCount = used.filter((k) => kinds[k] === 'time').length;
   let best = -1,
     chosen = '';
-  for (const key of Object.keys(catalog).sort()) {
+  for (const key of Object.keys(utilities).sort()) {
     if (used.includes(key)) continue;
     let rank = 0;
     for (let i = 0; i < globalModels.length; i++) {
       const a = globalModels[i];
       for (const b of globalModels.slice(i + 1)) {
-        rank += weights[a] * weights[b] * utility[key][a + '|' + b];
+        rank += weights[a] * weights[b] * utilities[key][a + '|' + b];
       }
     }
     if (kinds[key] === 'time') rank *= limits.clockDiscount ** timeCount;
@@ -87,9 +87,9 @@ function choose(weights: Matches, used: string[]) {
   return chosen;
 }
 
-function evidence(key: string, value: string, similar: Kernel) {
+function evidence(key: string, value: string, similar: Kernel, bank: Matrix) {
   return make((m) => {
-    const examples = reference[key][m];
+    const examples = bank[key][m];
     const values = examples.map((v) => (kinds[key] ? Number(value === v) : similar(value, v) ** 4));
     const average = values.reduce(add, 0) / values.length;
     return kinds[key] ? average : 0.6 * average + 0.4 * Math.max(...values);
@@ -98,7 +98,12 @@ function evidence(key: string, value: string, similar: Kernel) {
 
 // Replay from the beginning on every edit. Keeping every model in the
 // distribution allows an early misclassification to be corrected later.
-export function identifyAll(answers: Inputs, similar: Kernel): Comparison {
+export function identifyAll(
+  answers: Inputs,
+  similar: Kernel,
+  bank: Matrix = reference,
+  utilities: Utilities = utility
+): Comparison {
   const used: string[] = [],
     rounds: Round[] = [];
   const scores = make(() => 0);
@@ -107,7 +112,7 @@ export function identifyAll(answers: Inputs, similar: Kernel): Comparison {
     top: string | undefined,
     decision: string | undefined;
   for (let step = 0; step < maxSteps; step++) {
-    const key = choose(weights, used);
+    const key = choose(weights, used, utilities);
     const prompt = { ...catalog[key], length: catalog[key].length ?? 0 };
     if (!Object.hasOwn(answers, key)) {
       return { next: prompt, models: globalModels, used, rounds, top, decision, strengths: weights };
@@ -115,7 +120,7 @@ export function identifyAll(answers: Inputs, similar: Kernel): Comparison {
     const v = canonical(key, answers[key]);
     let counted = false;
     if (v !== null) {
-      const sim = evidence(key, v, similar);
+      const sim = evidence(key, v, similar, bank);
       const baseline = Object.values(sim).reduce(add, 0) / globalModels.length;
       if (baseline > 0 && (kinds[key] || Math.max(...Object.values(sim)) > 0.005)) {
         valid++;

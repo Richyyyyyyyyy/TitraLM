@@ -2598,6 +2598,55 @@ dd.empty {
 .full-compare .mode-intro {
   margin-bottom: 24px;
 }
+.entry-pick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: -10px 0 23px;
+  gap: 5px;
+  line-height: 1.6;
+  font-size: 13px;
+  color: var(--muted);
+}
+.entry-pick span {
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 1px 7px;
+  color: var(--active);
+  background: var(--soft);
+}
+.entry-pick a {
+  color: var(--active);
+  font-weight: 560;
+}
+.page-title .bank-switch {
+  margin-top: 5px;
+  color: var(--active);
+}
+.dist-list .pair code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.global-result .recheck {
+  width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--active);
+}
+.global-result .model-caution {
+  color: var(--warning);
+  background: var(--warning-bg);
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.sample-support {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
 .full-compare .method-chooser {
   margin-bottom: 10px;
 }

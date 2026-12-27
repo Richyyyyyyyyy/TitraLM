@@ -1,11 +1,13 @@
 import evidence from '../library/evidence.json';
 import progressive from '../library/progressive.json';
+import codex from '../library/codex.json';
 import { core, type State, type Outcome } from './detector';
 import type { Comparison, Method } from './compare';
 
 type Count = { n: number; correct: number };
 const counts: Record<string, Count> = {
   ...evidence,
+  ...codex.evidence,
   ...Object.fromEntries(Object.entries(progressive.evidence).map(([k, v]) => ['progressive|' + k, v])),
 };
 export type Verdict = 'pass' | 'fail' | 'inconclusive';
@@ -78,6 +80,13 @@ export function assess(s: State, outcome: Outcome, p: Policy): Assessment {
 
 export function assessComparison(method: Method, v: Comparison, p: Policy, finished: boolean) {
   const choice = v.decision ?? null;
+  if (method === 'codex-17' || method === 'codex-13') {
+    // The held-out reference was stopped at its first decision. No score is
+    // transferred to a skipped path, an interim guess or a later revision.
+    const eligible =
+      v.rounds?.length && v.rounds.every((x) => x.used) && !v.rounds.slice(0, -1).some((x) => x.decisive);
+    return assertDecision(p, choice, choice && eligible ? method + '|' + choice : null);
+  }
   if (method !== 'all') return assertDecision(p, choice, choice ? method + '|' + choice : null);
   const rounds = v.rounds ?? [];
   // An early ranking may have a reference, but an undecided final result

@@ -1,12 +1,26 @@
 # TitraLM · 模型滴定
 
-[Luna快测](https://richyyyyyyyyy.github.io/TitraLM/) · [型号识别](https://richyyyyyyyyy.github.io/TitraLM/#compare) · [浏览题库](https://richyyyyyyyyy.github.io/TitraLM/#library) · [数据与方法](library/README.md)
+[Luna快测](https://richyyyyyyyyy.github.io/TitraLM/) · [Codex 全库识别](https://richyyyyyyyyy.github.io/TitraLM/#codex) · [通用全库识别](https://richyyyyyyyyy.github.io/TitraLM/#compare) · [浏览题库](https://richyyyyyyyyy.github.io/TitraLM/#library) · [数据与方法](library/README.md)
 
 TitraLM 用短回答检查是否出现与 Luna 相似的行为，也可以从整个指纹库逐步识别型号。页面使用 TypeScript 编写。题面、规则、指纹库和界面都在一个静态文件里。只需在已有客户端发题，粘贴最终回答。网页不调用模型服务，无需配置 API key。
 
-## 不知道是什么型号时
+## 在 Codex 里测试
 
-直接打开[型号识别](https://richyyyyyyyyy.github.io/TitraLM/#compare)。默认从库内 11 款型号开始。页面从 14 道各型号都有重复样本的共同题中选题，每次提交都会重新排列候选，最多 8 题。所有型号始终参与，前几题的首选可以被后面的证据修正。可以跳过无效回答，也能返回重答。修改某一题后，后面的选题路径会重新计算。
+打开 [Codex 全库版](https://richyyyyyyyyy.github.io/TitraLM/#codex)。保持同一账号、同一待测型号和 low 档，每道题都新开普通会话。点击复制，原样发送，把模型最后的完整回答粘贴回来。回答有额外说明、被截断或使用了工具时可以跳过。不要附上日志或密钥。
+
+两版都比较 11 款型号，最多 8 题。全库版从 17 道题里逐步选择，最少三题有信息才判断。[短答版](https://richyyyyyyyyy.github.io/TitraLM/#codex-short) 只用其中 13 道单行题，最少两题有信息才判断。结束全库版后可用已答题做短答复核，系统只补问还缺的题。复用过答案的两版不能按独立证据相乘。出现分歧时，断言保留未决。
+
+| 同一批 22 组受控 Codex 验证 | 明确判对 | 判错 | 未决 | 平均问数 |
+|---|---:|---:|---:|---:|
+| 原有通用版 | 10 | 5 | 7 | 5.68 |
+| Codex 短答版 | 15 | 4 | 3 | 4.86 |
+| Codex 全库版 | 17 | 1 | 4 | 5.36 |
+
+这是在隔离的 Codex CLI 和 app-server 中由客户端构造请求的结果。模型标签按官方同名请求记录，工具建会话、用户手发及不同工程上下文的结果可能不同。每个型号只有两组，页面把两版都标为实验版。额外复验中 **6 Astra 仍难识别**，不能因为本工具判成了相邻型号就认定服务商换了模型。详见[验证条件和样本数](library/README.md)。
+
+## 测试普通短请求
+
+直接打开[通用全库识别](https://richyyyyyyyyy.github.io/TitraLM/#compare)。默认从库内 11 款型号开始。页面从 14 道各型号都有重复样本的共同题中选题，每次提交都会重新排列候选，最多 8 题。所有型号始终参与，前几题的首选可以被后面的证据修正。可以跳过无效回答，也能返回重答。修改某一题后，后面的选题路径会重新计算。
 
 先显示“目前最像”或并列状态。达到门槛时暂停，可选择“结束本轮”或“继续复核”。随时可展开查看全部型号的相对权重。证据不足也能结束，结果保留为未决。结束后可复制摘要、导出 JSON 或在记录里回看。返回重答后再次结束会更新本轮记录。
 

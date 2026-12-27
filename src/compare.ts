@@ -3,10 +3,24 @@ import trio from '../library/trio.json';
 import legacy from '../library/pattern56.json';
 import rules from '../library/rules.json';
 import { identifyAll, canonical, type Round } from './progressive';
+import { identifyCodex, parseCodex } from './codex';
 
-export type Method = 'all' | 'verify' | 'screen' | 'trio' | 'recheck' | 'wide' | 'legacy';
+export type Method =
+  | 'all'
+  | 'codex-17'
+  | 'codex-13'
+  | 'verify'
+  | 'screen'
+  | 'trio'
+  | 'recheck'
+  | 'wide'
+  | 'legacy';
+export const isCodex = (k: Method) => k === 'codex-17' || k === 'codex-13';
+export const isGlobal = (k: Method) => k === 'all' || isCodex(k);
 export const methods: Record<Method, string> = {
-  all: '全库渐进识别 · 11 款',
+  all: '通用全库 · 11 款',
+  'codex-17': 'Codex 全库 · 11 款',
+  'codex-13': 'Codex 短答 · 11 款',
   verify: '6.3 Astra 专项',
   screen: '6.3 Astra 单问',
   trio: '6.2 与 6.3 三款比对',
@@ -48,7 +62,11 @@ export function phaseOf(v: Comparison, done: boolean, continuing: boolean): Phas
   return v.decision && !continuing ? 'review' : 'asking';
 }
 
-export function decisionLabel(v: Comparison) {
+export function conflicting(v: Comparison, prior?: string): boolean {
+  return !!prior && !!v.decision && prior !== v.decision;
+}
+export function decisionLabel(v: Comparison, prior?: string) {
+  if (conflicting(v, prior)) return '两版判断不一致';
   if (!v.decision) return '暂时无法判断';
   return v.decision === 'other' ? '不像 GPT-6.3 Astra' : formatModel(v.decision);
 }
@@ -116,6 +134,7 @@ function vote(x: string, examples: string[]) {
   return 0.25 * v[0] + 0.4 * mean(v.slice(0, 3)) + 0.35 * mean(v);
 }
 export function valid(q: Probe, x: string) {
+  if (q.kind === 'fields') return parseCodex(q.id, x) !== null;
   if (q.kind === 'short-text') return canonical(q.id, x) !== null;
   const text = x.trim();
   if (q.kind === 'numbers') {
@@ -358,6 +377,7 @@ function recheck(a: Inputs): Comparison {
 
 export function compare(k: Method, a: Inputs): Comparison {
   if (k === 'all') return identifyAll(a, similarity);
+  if (isCodex(k)) return identifyCodex(a, similarity, k === 'codex-13');
   if (k === 'verify' || k === 'screen') return verify(a, k === 'screen');
   if (k === 'recheck') return recheck(a);
   if (k === 'legacy') return compareLegacy(a);

@@ -61,11 +61,14 @@ import {
 } from './detector';
 import {
   compare,
+  isGlobal,
+  isCodex,
   methods,
   valid,
   formatModel,
   phaseOf,
   decisionLabel,
+  conflicting,
   type Method,
   type Inputs,
   type Comparison,
@@ -78,6 +81,8 @@ import trio from '../library/trio.json';
 import legacy from '../library/pattern56.json';
 import firstPosition from '../library/position56.json';
 import progressive from '../library/progressive.json';
+import codexBank from '../library/codex.json';
+import { codexHint, parseCodex } from './codex';
 import { fullView } from './full-view';
 
 type Page = 'check' | 'library' | 'history' | 'method' | 'compare';
@@ -92,6 +97,7 @@ type Snapshot = {
 };
 type VersionRecord = {
   time: string;
+  reuse?: { count: number; original?: string };
   method: Method;
   comparison: Comparison;
   assertion: Assessment;
@@ -339,13 +345,15 @@ function confidenceLine(x: Assessment) {
 function metrics(x: Assessment, extra = '') {
   const sample = x.sample;
   const explanation =
-    sample && x.reference?.startsWith('progressive|')
-      ? `在开发回放中，同一轮、相同判断阶段的 ${sample.n} 组里，首选正确 ${sample.correct} 组。参考置信度为这个比例的 Wilson 95% 下界。它与本轮的候选权重分开计算，两者都不能证明模型身份。`
-      : sample
-        ? `过去给出相同判断的 ${sample.n} 个样本中，${sample.correct} 个与已知结果一致。上面显示的是这个比例的保守估计（Wilson 95% 下界），它不能代表本次模型身份的概率。`
-        : x.observed
-          ? '这个组合还没有足够的对照记录，因此不显示百分比。'
-          : '暂时没有明确结论，不估算百分比。';
+    sample && x.reference?.startsWith('codex-')
+      ? `同一版在 22 组均衡验证中有 ${sample.n} 组作出这个判定，${sample.correct} 组与官方请求标签一致。百分比取 Wilson 95% 下界。每款只有两组，数据很少，不能推算当前会话的真实身份。`
+      : sample && x.reference?.startsWith('progressive|')
+        ? `在开发回放中，同一轮、相同判断阶段的 ${sample.n} 组里，首选正确 ${sample.correct} 组。参考置信度为这个比例的 Wilson 95% 下界。它与本轮的候选权重分开计算，两者都不能证明模型身份。`
+        : sample
+          ? `过去给出相同判断的 ${sample.n} 个样本中，${sample.correct} 个与已知结果一致。上面显示的是这个比例的保守估计（Wilson 95% 下界），它不能代表本次模型身份的概率。`
+          : x.observed
+            ? '这个组合还没有足够的对照记录，因此不显示百分比。'
+            : '暂时没有明确结论，不估算百分比。';
   return `<details class="diagnostic">
     <summary><span>为什么这样判断？</span>${x.expected ? `<b class="assert-tag ${x.verdict}">断言${labels[x.verdict]}</b>` : ''}${icon(ChevronDown, 16)}</summary>
     <div class="diag-content">${extra}
@@ -408,7 +416,18 @@ function applyPolicy() {
   toast('已应用断言条件');
 }
 function versionAssessment(v: Comparison) {
-  return assessComparison(method, v, versionPolicy, finished || !v.next);
+  const a = assessComparison(method, v, versionPolicy, finished || !v.next);
+  if (conflicting(v, recheck?.original)) {
+    return {
+      ...a,
+      verdict: 'inconclusive' as const,
+      reference: null,
+      confidence: null,
+      sample: null,
+      reason: '两版结果不同，不能确认断言。',
+    };
+  }
+  return a;
 }
 function crossFields() {
   const item = (m: string, i: number) =>
@@ -666,10 +685,18 @@ function share(r: RecordItem) {
     const v = r.comparison;
     return [
       'TitraLM · ' + nameOf(r),
-      '识别结果 · ' + decisionLabel(v),
+      '识别结果 · ' + decisionLabel(v, r.reuse?.original),
       !v.decision && v.top ? '暂时首选 · ' + formatModel(v.top) + '（证据不足）' : '',
       a.confidence !== null ? '参考置信度 ' + a.confidence.toFixed(1) + '%' : '参考置信度暂无',
       a.expected ? '断言' + labels[a.verdict] + ' · ' + expectation(a.expected) + ' · ' + cutoff(a) : '',
+      r.reuse ? '短答复核复用 ' + r.reuse.count + ' 份回答，与上轮不独立。' : '',
+      r.reuse?.original && v.decision && r.reuse.original !== v.decision
+        ? '全库版更像 ' +
+          formatModel(r.reuse.original) +
+          '，短答版更像 ' +
+          formatModel(v.decision) +
+          '。建议保留未决。'
+        : '',
       '仅比较库内候选，不能证明实际模型身份。',
     ]
       .filter(Boolean)
@@ -695,11 +722,14 @@ function share(r: RecordItem) {
 let opened: RecordItem | null = null;
 function versionBody(item: VersionRecord) {
   const v = item.comparison;
-  const note = v.decision
-    ? '在本轮候选中，回答符合该判断。'
-    : v.top
-      ? '首选为 ' + formatModel(v.top) + '，证据不足。'
-      : '没有足够的证据区分候选型号。';
+  const note =
+    item.reuse?.original && v.decision && item.reuse.original !== v.decision
+      ? '全库版更像 ' + formatModel(item.reuse.original) + '，短答版更像 ' + formatModel(v.decision) + '。'
+      : v.decision
+        ? '在本轮候选中，回答符合该判断。'
+        : v.top
+          ? '首选为 ' + formatModel(v.top) + '，证据不足。'
+          : '没有足够的证据区分候选型号。';
   const trace =
     v.rounds
       ?.map(
@@ -707,7 +737,7 @@ function versionBody(item: VersionRecord) {
           `<p>第 ${i + 1} 题 · ${!r.used ? '未计分' : r.top ? '当时最像 ' + formatModel(r.top) : '候选并列'}</p>`
       )
       .join('') ?? '';
-  return `<div class="outcome"><h3>${decisionLabel(v)}</h3>${confidenceLine(item.assertion)}
+  return `<div class="outcome"><h3>${decisionLabel(v, item.reuse?.original)}</h3>${confidenceLine(item.assertion)}
     <p>${note}</p>${metrics(item.assertion, trace)}</div>`;
 }
 function renderHistory() {
@@ -717,7 +747,7 @@ function renderHistory() {
     <span class="record-type">${icon('comparison' in h ? ScanLine : modeIcons[h.mode], 19)}${nameOf(h)}</span>
     ${
       'comparison' in h
-        ? `<span class="badge ${h.comparison.decision ? 'version-label' : 'unsure'}">${decisionLabel(h.comparison)}</span>`
+        ? `<span class="badge ${h.comparison.decision && !conflicting(h.comparison, h.reuse?.original) ? 'version-label' : 'unsure'}">${decisionLabel(h.comparison, h.reuse?.original)}</span>`
         : `<span class="badge ${h.result.status}">${h.result.title}</span>`
     }
     <time>${formatDate(h.time)}</time>${icon(ChevronRight, 17)}</button>`
@@ -761,6 +791,46 @@ type HistogramRow = [
   Record<string, number>,
 ];
 const dataRows = bank.rows as HistogramRow[];
+// Keep normalized training features separate from the historical collection,
+// where counts include failed requests and the unit is an attempt.
+const panelRows: HistogramRow[] = [];
+const panelCatalog: CatalogRow[] = Object.entries(codexBank.codex.probes).map(([key, p]) => {
+  const id = 'native-' + key;
+  const byModel: Record<string, string[]> = (
+    codexBank.codex.reference as Record<string, Record<string, string[]>>
+  )[key];
+  let count = 0;
+  for (const [name, values] of Object.entries(byModel)) {
+    const freq: Record<string, number> = Object.create(null);
+    for (const val of values) freq[val] = (freq[val] ?? 0) + 1;
+    count += values.length;
+    panelRows.push([
+      id,
+      'codex-reference',
+      'CLI / app-server',
+      null,
+      name,
+      'low',
+      'train',
+      null,
+      192,
+      '规范化参考',
+      freq,
+    ]);
+  }
+  const kind = catalog.find((q) => q.text === p.prompt)?.kind ?? 'string';
+  return {
+    id,
+    aliases: [key],
+    count,
+    kind,
+    models: codexBank.codex.models,
+    sources: ['codex-reference'],
+    text: p.prompt,
+  };
+});
+const panelCount = panelCatalog.reduce((s, x) => s + x.count, 0);
+const rowsFor = (id: string) => (id.startsWith('native-') ? panelRows : dataRows).filter((r) => r[0] === id);
 const sampleCount = catalog.reduce((n, p) => n + p.count, 0);
 const allNames = [...new Set(catalog.flatMap((row) => row.models))].sort();
 const featured = ['fruit', 'time'];
@@ -779,12 +849,14 @@ const list = catalog.slice().sort((a, b) => {
 });
 const filters = { query: '', kind: '', model: '', source: '', page: 1 };
 function libraryPage() {
+  const native = filters.source === 'codex-reference';
   const select = (key: 'model' | 'kind' | 'source', title: string, options: [string, string][]) =>
     `<select aria-label="${title}" data-filter="${key}"><option value="">${title}</option>${options.map(([k, v]) => `<option value="${safe(k)}" ${filters[key] === k ? 'selected' : ''}>${safe(v)}</option>`).join('')}</select>`;
   main.innerHTML = `<div class="page-title"><div><h1>指纹库</h1>
-    <p>${catalog.length} 道题目 · ${allNames.length} 款型号 · ${sampleCount.toLocaleString('en-US')} 次采样，含无效尝试。</p></div>
+    <p>${native ? `Codex 专用参考 · ${panelCatalog.length} 道题目 · ${allNames.length} 款型号 · ${panelCount} 份有效特征` : `${catalog.length} 道题目 · ${allNames.length} 款型号 · ${sampleCount.toLocaleString('en-US')} 次采样，含无效尝试。`}</p>
+    <button type="button" class="quiet bank-switch" data-action="switch-bank">${native ? '返回原始采样库' : '查看 Codex 专用参考'} ${icon(ArrowRight, 14)}</button></div>
     <div class="flex"><button class="secondary" data-action="bank-export">${icon(Download, 16)}导出题库</button>
-     <a href="#compare" class="primary">${icon(SlidersHorizontal, 17)}型号识别</a></div></div>
+     <a href="${native ? '#codex' : '#compare'}" class="primary">${icon(SlidersHorizontal, 17)}型号识别</a></div></div>
     <div class="panel catalog">
      <div class="search-bar"><label>${icon(Search, 18)}<input type="search" id="search" placeholder="搜索题面或编号" aria-label="搜索题面或编号" maxlength="100"></label>
       ${select('kind', '全部题型', Object.entries(types))}${select(
@@ -792,24 +864,27 @@ function libraryPage() {
         '全部型号',
         allNames.map((m) => [m, formatModel(m)])
       )}${select('source', '全部环境', [
-        ['codex', 'Codex'],
+        ['codex-reference', 'Codex 专用参考'],
+        ['codex', 'Codex 采样'],
         ['short-api', '短请求'],
       ])}
      </div>
      <div id="bank-rows"></div></div>
-     <p class="catalog-note">包括探索、训练与留出样本，不是每一道题都适合判型。打开条目可查看各条件的回答分布。</p>`;
+     <p class="catalog-note">${native ? '只统计可用于判分的规范化特征。全库版使用全部 17 题，短答版只用其中 13 道单行题。' : '同时包括探索、训练与留出样本。打开条目可查看各条件的回答分布。'}</p>`;
   el<HTMLInputElement>('#search').value = filters.query;
   showRows();
 }
 function showRows() {
   const query = filters.query.trim().toLowerCase();
-  const items = list.filter(
+  const native = filters.source === 'codex-reference';
+  const items = (native ? panelCatalog : list).filter(
     (r) =>
       (!query || [r.text, r.id, ...r.aliases].some((t) => t.toLowerCase().includes(query))) &&
       (!filters.kind || r.kind === filters.kind) &&
       (!filters.model || r.models.includes(filters.model)) &&
       (!filters.source || r.sources.includes(filters.source)) &&
-      (!filters.source ||
+      (native ||
+        !filters.source ||
         !filters.model ||
         dataRows.some((t) => t[0] === r.id && t[1] === filters.source && t[4] === filters.model))
   );
@@ -827,18 +902,18 @@ function showRows() {
     )
     .join('');
   el('#bank-rows').innerHTML =
-    `<div class="bank-head"><span>题型</span><span>题面与编号</span><span>覆盖型号</span><span>全部采样</span><span></span></div>${rows || '<div class="empty-search">没有符合条件的题目。<button class="quiet" data-action="clear-search">清除筛选</button></div>'}
+    `<div class="bank-head"><span>题型</span><span>题面与编号</span><span>覆盖型号</span><span>${native ? '有效特征' : '全部采样'}</span><span></span></div>${rows || '<div class="empty-search">没有符合条件的题目。<button class="quiet" data-action="clear-search">清除筛选</button></div>'}
    <div class="pagination"><span>共 ${items.length} 条</span><div class="flex">
    <button data-page="${filters.page - 1}" class="secondary" ${filters.page === 1 ? 'disabled' : ''}>上一页</button>
    <span>${filters.page} / ${pages}</span><button data-page="${filters.page + 1}" class="secondary" ${filters.page === pages ? 'disabled' : ''}>下一页</button></div></div>`;
 }
 
 function getPrompt(id: string) {
-  return catalog.find((x) => x.id === id)!;
+  return (id.startsWith('native-') ? panelCatalog : catalog).find((x) => x.id === id)!;
 }
 function detail(id: string) {
   const q = getPrompt(id);
-  const values = dataRows.filter((r) => r[0] === id);
+  const values = rowsFor(id);
   const phases: Record<string, string> = { pilot: '探索', train: '训练', holdout: '验证' };
   const list = values
     .map(([, src, profile, client, model, effort, role, temperature, cap, sampling, counts]) => {
@@ -856,31 +931,51 @@ function detail(id: string) {
     types[q.kind] + ' · 题目详情',
     `<div class="prompt-box"><div class="prompt-text">${safe(q.text)}${q.text.endsWith('\n') ? '↵' : ''}</div>
      <button class="copy" data-copy-id="${id}">${icon(Copy, 16)}复制</button></div>
-     <p>${q.models.length} 款型号，${q.count} 次尝试。下方按条件列出全部分布。箭头表示客户端型号与实际请求型号。<code>!invalid</code> 表示无效记录。${q.text.endsWith('\n') ? '↵ 代表题尾换行。' : ''}</p>
+     <p>${q.models.length} 款型号，${q.count}${id.startsWith('native-') ? ' 份有效参考。每一项来自独立的原生 Codex 合成题，合并两种入口并按型号分组。' : ' 次尝试。下方按条件列出全部分布。箭头表示客户端型号与实际请求型号。<code>!invalid</code> 表示无效记录。'}${q.text.endsWith('\n') ? '↵ 代表题尾换行。' : ''}</p>
      <div class="dist-list">${list}</div>`,
     `<button class="secondary" data-export-id="${id}">${icon(Download, 16)}导出本题数据</button>`
   );
 }
 
 let method: Method = 'all';
+let recheck: { original?: string; answers: Inputs; used: Set<string> } | null = null;
+function reuseInfo() {
+  return recheck ? { original: recheck.original, count: recheck.used.size } : undefined;
+}
+function fillFromPrevious() {
+  if (!recheck || method !== 'codex-13') return;
+  for (let i = 0; i < progressive.limit; i++) {
+    const v = compare(method, replies);
+    if (!v.next || v.decision) return;
+    const q = v.next.id;
+    const previous = recheck.answers[q];
+    if (!previous || !valid(v.next, previous)) return;
+    replies[q] = previous;
+    recheck.used.add(q);
+  }
+}
 let replies: Inputs = {};
 let pendingText = '';
 let finished = false;
 let continuing = false;
 let savedVersion: VersionRecord | null = null;
-function resetComparison() {
+function clearComparison() {
   replies = {};
+  recheck = null;
   pendingText = '';
   finished = false;
   continuing = false;
   savedVersion = null;
+}
+function resetComparison() {
+  clearComparison();
   comparePage();
 }
 function comparisonRecord(): VersionRecord {
   const comparison = compare(method, replies);
   const assertion = versionAssessment(comparison);
   if (finished) delete comparison.next;
-  return { time: new Date().toISOString(), method, comparison, assertion };
+  return { time: new Date().toISOString(), method, comparison, assertion, reuse: reuseInfo() };
 }
 
 function storeComparison(newResult: boolean) {
@@ -909,13 +1004,14 @@ function advance(answer: string) {
   const current = compare(method, replies);
   if (!current.next || phaseOf(current, finished, continuing) !== 'asking') return;
   replies[current.next.id] = answer;
+  fillFromPrevious();
   pendingText = '';
   continuing = false;
   const v = compare(method, replies);
   if (!v.next) return finishComparison();
   comparePage();
   if (v.decision) el<HTMLButtonElement>('[data-action="finish-comparison"]').focus({ preventScroll: true });
-  if (method === 'all' && matchMedia('(max-width: 800px)').matches)
+  if (isGlobal(method) && matchMedia('(max-width: 800px)').matches)
     el('#result').scrollIntoView({ block: 'start' });
 }
 function comparePage() {
@@ -925,9 +1021,11 @@ function comparePage() {
   const order = (Object.keys(methods) as Method[])
     .map((k) => `<option value="${k}" ${method === k ? 'selected' : ''}>${methods[k]}</option>`)
     .join('');
-  if (method === 'all') {
+  if (isGlobal(method)) {
     const phase = phaseOf(v, finished, continuing);
     main.innerHTML = fullView({
+      method,
+      reuse: reuseInfo(),
       result: v,
       phase,
       options: order,
@@ -999,7 +1097,14 @@ function methodPage() {
    <p>默认预期不像 Luna，最低参考置信度 80%。达到门槛且符合预期为通过，不符合为不通过，证据不足或缺少校准为未决。可修改预期和门槛。扩展项不增加置信度。版本比对需自行指定预期型号。</p><h3>什么时候需要进一步复核</h3>
       <p>如果多个型号在同一账号下都出现异常特征，可固定一个型号，分别新开三次会话发送 ModelTrace 的整数题，再在本地检测。结果依然只是行为证据。不要自动停用账号。</p>
       <p><a class="text-link" href="https://github.com/xqy2006/ModelTrace" target="_blank" rel="noopener noreferrer">了解 ModelTrace ${icon(ArrowUpRight, 15)}</a></p>
-      <h3>全库渐进识别</h3><p>从全部 11 款型号开始，按每次回答选下一题。出现明确判断时自动暂停，可以结束或继续复核，最多 8 题。参考置信度来自 66 组合成的开发回放。</p>
+      <h3>Codex 全库识别</h3><p>在实际安装的 Codex CLI 和 app-server 普通消息中关闭历史，用 low 档构造官方同名请求。以下 22 组覆盖 11 款型号，每款各测两个入口。各版最多八题，题目重合时共用回答。</p>
+      <table><thead><tr><th>版本</th><th>判对</th><th>判错</th><th>未决</th></tr></thead>
+      <tbody><tr><td>通用</td><td>10</td><td>5</td><td>7</td></tr>
+      <tr><td>Codex 短答</td><td>15</td><td>4</td><td>3</td></tr>
+      <tr><td>Codex 全库</td><td>17</td><td>1</td><td>4</td></tr></tbody></table>
+      <p>在含额外复验的 24 组易混型号中，全库版判对 11 组、误判 1 组、未决 12 组。6.1 Terra 判对 7/8，6.1 Sol 判对 4/8，6 Astra 的 8 组全部未决。当前版本无法可靠区分这些型号。不同入口的附加上下文也会改变结果。</p>
+      <a class="text-link" href="#codex">试用 Codex 全库版${icon(ArrowRight, 16)}</a>
+      <h3>通用全库识别</h3><p>从全部 11 款型号开始，按每次回答选下一题。出现明确判断时自动暂停，可以结束或继续复核，最多 8 题。通用版参考置信度来自 66 组合成的开发回放。</p>
       <p>两轮独立验证用官方短请求，每款测两次，每组最多 6 题。22 组中判对 14 组、判错 0 组、未决 8 组，平均问 4.41 题。样本很少，不能代表完整 Codex 会话的表现。</p>
       <h3>专项比对</h3><p>也可以在固定候选中比对 GPT-5.6 与 GPT-6 系列。按匿名样本估计回答的相似度和区分度，再选择下一题。候选权重只用于排序。</p>
       <a class="text-link" href="#compare">试用型号识别${icon(ArrowRight, 16)}</a>
@@ -1021,7 +1126,17 @@ function methodPage() {
 
 function render() {
   const hash = location.hash.slice(1);
-  page = hash === 'compare' || hash === 'library' || hash === 'method' || hash === 'history' ? hash : 'check';
+  const direct = hash === 'codex' ? 'codex-17' : hash === 'codex-short' ? 'codex-13' : undefined;
+  if (direct && direct !== method) {
+    method = direct;
+    versionPolicy = { ...versionPolicy, expected: '' };
+    clearComparison();
+  }
+  page = direct
+    ? 'compare'
+    : hash === 'compare' || hash === 'library' || hash === 'method' || hash === 'history'
+      ? hash
+      : 'check';
   if (dialog.open) dialog.close();
   navigation();
   if (page === 'check') renderCheck();
@@ -1095,6 +1210,16 @@ const actions: Record<string, () => void> = {
       renderHistory();
       toast('记录已清空');
     }),
+  'switch-bank': () => {
+    Object.assign(filters, {
+      source: filters.source === 'codex-reference' ? '' : 'codex-reference',
+      query: '',
+      model: '',
+      kind: '',
+      page: 1,
+    });
+    libraryPage();
+  },
   'clear-search': () => {
     Object.assign(filters, { query: '', kind: '', model: '', source: '', page: 1 });
     libraryPage();
@@ -1104,23 +1229,48 @@ const actions: Record<string, () => void> = {
       {
         catalog,
         distributions: bank,
-        reference: { wide, trio, legacy, firstPosition, progressive },
+        reference: { wide, trio, legacy, firstPosition, progressive, codex: codexBank },
         evidence,
         rules,
       },
       'titralm-public-bank'
     ),
   'about-all': () =>
-    modal(
-      '全库渐进识别',
-      `<p>从全部 ${progressive.models.length} 款型号开始。每次按当前最难区分的候选，选出最值得问、且没问过的题。每题都要在同一型号下新开会话。</p>
+    isCodex(method)
+      ? modal(
+          method === 'codex-17' ? 'Codex 全库识别' : 'Codex 短答对照',
+          `<p>使用同一型号、账号和 low 档，每题开一个新对话。原样发送题目，完整粘贴最终答案。客户端调用了工具或回答被截断时，请跳过。</p>
+       <p>${method === 'codex-17' ? '从 17 道题中选择，包含多行题，至少三题有效' : '只在 13 道单行题中选择，至少两题有效'}、首选权重达到 80% 且领先次选 35 个百分点才给出结果。每轮最多 8 题。</p>
+       <p>两版共用 11 款型号的原生 Codex 参考。全库版结束后可以用短答版复核，已有的相同题会自动复用。两版并不独立，结论相同也不叠加置信度。</p>
+       <p>在 22 组官方受控验证中，全库版判对 17 组、误判 1 组、未决 4 组。短答版判对 15 组、误判 4 组、未决 3 组。完整桌面环境的回答可能不同。特别注意 6 Astra，不能仅凭本页给出的型号确认替换。</p>
+       <p>参考置信度只看同版给出相同结论的独立样本，按 Wilson 95% 下界计算。未达到判据、跳题、继续复核后或参考不足时不显示百分比。</p>`
+        )
+      : modal(
+          '全库渐进识别',
+          `<p>从全部 ${progressive.models.length} 款型号开始。每次按当前最难区分的候选，选出最值得问、且没问过的题。每题都要在同一型号下新开会话。</p>
     <p>题库里有 ${catalog.length} 条题面。我们选用其中 ${Object.keys(progressive.probes).length} 道共同题，每款型号都有可比的重复样本。某个型号没答过的题不会用来排除它。</p>
     <p>参考来自受控短请求，并未涵盖所有 Codex 上下文。前几题只给出暂时的排序。至少两题提供了区分信息、首选权重达到 80% 且领先第二名至少 35 个百分点，才给出正式判断。可以提前停下，或继续到第八题。没有有效回答时可跳过，不要改写或补造答案。</p>
     <p>相对权重用于比较本轮候选。参考置信度取自同轮次开发回放。设置预期型号后，断言会单独检查参考置信度。例如已经识别出首选，但置信度低于设定门槛时，断言仍为未决。</p>
     <p>跳过的题不改变候选权重。跳题或有回答无法计分时，整轮不显示参考置信度。遇到库外型号时请另做复核。</p>`
-    ),
+        ),
   'skip-current': () => {
-    if (method === 'all') advance('');
+    if (isGlobal(method)) advance('');
+  },
+  'codex-recheck': () => {
+    if (method !== 'codex-17' || !finished) return;
+    const previous = {
+      original: compare(method, replies).decision,
+      answers: replies,
+      used: new Set<string>(),
+    };
+    clearComparison();
+    method = 'codex-13';
+    recheck = previous;
+    setMethodHash();
+    fillFromPrevious();
+    if (!compare(method, replies).next) return finishComparison();
+    comparePage();
+    el('.full-compare').scrollIntoView({ block: 'start' });
   },
   'finish-comparison': finishComparison,
   'review-more': () => {
@@ -1158,10 +1308,12 @@ const actions: Record<string, () => void> = {
     const v = compare(method, replies);
     const q = v.next;
     if (!q || phaseOf(v, finished, continuing) !== 'asking') return;
-    if (!valid(q, pendingText)) {
+    if (!valid(q, pendingText) || (isCodex(method) && parseCodex(q.id, pendingText) === null)) {
       const err = el('#error');
       err.hidden = false;
-      err.textContent = '回答与本题要求的长度或字符范围不符，请检查原文。';
+      err.textContent = isCodex(method)
+        ? codexHint(q) + ' 若原答不符，请直接跳过。'
+        : '回答与本题要求的长度或字符范围不符，请检查原文。';
       el('#current-answer').focus();
       return;
     }
@@ -1219,7 +1371,7 @@ document.addEventListener('click', (e) => {
         probe: getPrompt(d.exportId),
         columns: bank.columns,
         profiles: bank.profiles,
-        rows: dataRows.filter((r) => r[0] === d.exportId),
+        rows: rowsFor(d.exportId),
       },
       'titralm-' + d.exportId
     );
@@ -1230,9 +1382,13 @@ document.addEventListener('click', (e) => {
     finished = false;
     continuing = true;
     pendingText = replies[keys[Number(d.back)]];
-    keys.slice(Number(d.back)).forEach((k) => delete replies[k]);
+    keys.slice(Number(d.back)).forEach((k) => {
+      delete replies[k];
+      recheck?.used.delete(k);
+    });
+    if (recheck) recheck.answers = {};
     comparePage();
-    if (method === 'all') el('.active-question').scrollIntoView({ block: 'start' });
+    if (isGlobal(method)) el('.active-question').scrollIntoView({ block: 'start' });
     return;
   }
   if (d.page) {
@@ -1280,6 +1436,10 @@ document.addEventListener('paste', (e) => {
     e.target.dispatchEvent(new Event('input', { bubbles: true }));
   }
 });
+function setMethodHash() {
+  const hash = method === 'codex-17' ? 'codex' : method === 'codex-13' ? 'codex-short' : 'compare';
+  window.history.replaceState(null, '', '#' + hash);
+}
 document.addEventListener('change', (e) => {
   const target = e.target;
   if (target instanceof HTMLInputElement && target.id === 'verified') {
@@ -1294,13 +1454,15 @@ document.addEventListener('change', (e) => {
   if (target.id === 'probe') switchProbe(target.value as Probe);
   if (target.id === 'method') {
     method = target.value as Method;
+    setMethodHash();
     versionPolicy = { ...versionPolicy, expected: '' };
     resetComparison();
   }
   if (target.dataset.filter) {
     filters[target.dataset.filter as 'kind' | 'source' | 'model'] = target.value;
     filters.page = 1;
-    showRows();
+    if (target.dataset.filter === 'source') libraryPage();
+    else showRows();
   }
 });
 document.addEventListener('keydown', (e) => {
@@ -1317,8 +1479,10 @@ dialog.addEventListener('click', (e) => {
   }
 });
 dialog.addEventListener('close', () => {
+  if (dialog.open) return;
   confirmAction = null;
   opened = null;
+  dialog.replaceChildren();
 });
 el('.privacy').innerHTML = icon(LockKeyhole, 15) + '<span>本地检测</span>';
 el('#foot-mark').innerHTML =
